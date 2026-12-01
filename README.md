@@ -315,7 +315,7 @@ npx shadcn@latest add "https://21st.dev/r/<author>/<component>"
 | --- | --- | --- |
 | `VITE_API_URL` | `/api` | In production, the API's public URL, for example `https://aurelia-api.onrender.com/api` |
 | `VITE_SITE_URL` | `http://localhost:5201` | Public site URL used for canonical links, Open Graph tags and the sitemap |
-| `VITE_WHATSAPP_NUMBER` | `919800000000` | Country code and number, digits only |
+| `VITE_WHATSAPP_NUMBER` | `919444254567` | Country code and number, digits only |
 | `VITE_HERO_MODE` | `auto` | `static` forces the still hero |
 | `VITE_HERO_QUALITY` | `auto` | `low`, `medium` or `high` pins the 3D quality |
 | `VITE_INTRO_MODE` | `session` | When the intro film plays: `session` (once per browser tab), `always`, `once` (first visit only) or `off` |

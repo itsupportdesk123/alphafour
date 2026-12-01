@@ -1,9 +1,9 @@
 /**
  * Brand & contact configuration. Contact details, address and social links come from the
- * original Alphafour site; replace the WhatsApp number (VITE_WHATSAPP_NUMBER) and the RERA
+ * original Alphafour site; the WhatsApp number is VITE_WHATSAPP_NUMBER. Replace the RERA
  * details before going live.
  */
-const whatsappNumber = import.meta.env.VITE_WHATSAPP_NUMBER || '919800000000';
+const whatsappNumber = import.meta.env.VITE_WHATSAPP_NUMBER || '919444254567';
 
 export const site = {
   name: 'Alphafour Infrastructure Pvt Ltd',

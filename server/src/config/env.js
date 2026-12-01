@@ -82,7 +82,7 @@ const envSchema = z
     BRAND_EMAIL: optionalEmail,
     BRAND_PHONE: z.string().default('+91 94443 14567'),
     BRAND_PHONE_ALT: optionalString,
-    BRAND_WHATSAPP: z.string().default('919800000000'),
+    BRAND_WHATSAPP: z.string().default('919444254567'),
     BRAND_ADDRESS: z
       .string()
       .default('Dadha Chambers, 5th & 7th Floor, New No: 250, Old No: 268, V.P. Raman Road, Royapettah, Chennai 600014, Tamil Nadu'),
