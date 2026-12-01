@@ -26,7 +26,7 @@ export function TourSection() {
             Walk through before you <em className="italic text-gold">walk in</em>
           </>
         }
-        description="Seven photographic rooms, linked like the real residence. Drag to look around, follow the gold arrows from room to room, or go full screen."
+        description="Seven spaces, from the forecourt to the rooftop, linked like the real building. Drag to look around, follow the gold arrows from room to room, or go full screen. Artist’s impressions."
         actions={
           <Button asChild variant="outline-light">
             <Link to="/virtual-tour">Open full tour</Link>
@@ -56,7 +56,7 @@ export function TourSection() {
             </span>
             <span className="font-display text-3xl">Start the 360° tour</span>
             <span className="text-xs font-semibold uppercase tracking-[0.22em] text-champagne">
-              {TOUR_SCENES.length} rooms · fullscreen · gyroscope ready
+              {TOUR_SCENES.length} spaces · fullscreen · gyroscope ready
             </span>
           </span>
         </motion.button>

@@ -177,7 +177,7 @@ export const RESIDENCES = [
       { label: '4 BHK Grand + Study', area: 4600, price: 112_000_000 },
     ],
     floorPlans: ['4bhk'],
-    panoramas: ['living-room', 'clubhouse'],
+    panoramas: ['living-room', 'grand-lobby'],
     specs: [
       { label: 'Towers', value: '3' },
       { label: 'Residences', value: '212' },
@@ -215,7 +215,7 @@ export const RESIDENCES = [
       { label: '5 BHK Forest Villa', area: 7400, price: 140_000_000 },
     ],
     floorPlans: ['villa'],
-    panoramas: ['living-room', 'spa-bath'],
+    panoramas: ['living-room'],
     specs: [
       { label: 'Villas', value: '32' },
       { label: 'Land parcel', value: '9.5 acres' },
@@ -253,7 +253,7 @@ export const RESIDENCES = [
       { label: '4 BHK', area: 3900, price: 84_000_000 },
     ],
     floorPlans: ['3bhk', '4bhk'],
-    panoramas: ['living-room', 'clubhouse'],
+    panoramas: ['living-room', 'grand-lobby'],
     specs: [
       { label: 'Storeys', value: 'G + 42' },
       { label: 'Residences', value: '168' },
@@ -324,7 +324,7 @@ export const RESIDENCES = [
       'Twelve Chettinad-inspired villas a short barefoot walk from Kovalam beach. Ivory Shores sold out within six weeks of launch. Join the priority list for our next coastal release.',
     configurations: [{ label: '4 BHK Beach Villa', area: 4200, price: 85_000_000 }],
     floorPlans: ['villa'],
-    panoramas: ['sea-promenade', 'living-room'],
+    panoramas: ['forecourt', 'living-room'],
     specs: [
       { label: 'Villas', value: '12' },
       { label: 'Beach', value: '180 m' },
@@ -394,7 +394,7 @@ export const RESIDENCES = [
       { label: '5 BHK Sky Duplex', area: 9200, price: 180_000_000 },
     ],
     floorPlans: ['penthouse'],
-    panoramas: ['sky-lounge', 'living-room', 'spa-bath'],
+    panoramas: ['rooftop-terrace', 'living-room'],
     specs: [
       { label: 'Storeys', value: 'G + 56' },
       { label: 'Penthouses', value: '52' },
@@ -431,7 +431,7 @@ export const RESIDENCES = [
       { label: '4 BHK', area: 4100, price: 108_000_000 },
     ],
     floorPlans: ['3bhk', '4bhk'],
-    panoramas: ['clubhouse', 'living-room'],
+    panoramas: ['grand-lobby', 'living-room'],
     specs: [
       { label: 'Residences', value: '22' },
       { label: 'Storeys', value: 'G + 12' },
@@ -465,7 +465,7 @@ export const RESIDENCES = [
       'Seven one-acre estates on the Mahabalipuram coast, an easy drive down the East Coast Road from the city. Designed for long weekends: pavilion living, an outdoor kitchen and a rooftop observatory deck for clear coastal nights.',
     configurations: [{ label: '5 BHK Estate', area: 8200, price: 140_000_000 }],
     floorPlans: ['villa'],
-    panoramas: ['sea-promenade', 'living-room'],
+    panoramas: ['forecourt', 'living-room'],
     specs: [
       { label: 'Estates', value: '7' },
       { label: 'Plot', value: '1 acre each' },

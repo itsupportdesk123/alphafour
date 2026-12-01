@@ -20,7 +20,7 @@ export default function VirtualTourPage() {
   const openDialog = useUiStore((s) => s.openDialog);
   return (
     <>
-      <Seo title="360° virtual tour" description="Walk through Alphafour Altitude in 360°: grand atrium, living room, master suite, spa bath, clubhouse and sky lounge." path="/virtual-tour" />
+      <Seo title="360° virtual tour" description="Walk through Alphafour in 360°: arrival forecourt, grand lobby, sales gallery, living room, master bedroom, rooftop terrace and silk showroom." path="/virtual-tour" />
       <section data-tone="dark" data-nav-dark className="bg-navy-depth pb-20 pt-32 text-ivory">
         <Container size="wide">
           <div className="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
@@ -32,7 +32,7 @@ export default function VirtualTourPage() {
                 Walk through before you <em className="italic text-gold">walk in</em>
               </h1>
               <p className="mt-4 max-w-2xl text-lg text-ivory/75">
-                {TOUR_SCENES.length} photographic rooms, linked like the real residence. Use fullscreen for the most immersive view.
+                {TOUR_SCENES.length} spaces, linked like the real building. Artist’s impressions. Use fullscreen for the most immersive view.
               </p>
             </div>
             <Button size="lg" onClick={() => openDialog('site-visit', { residence: 'Alphafour Altitude', source: 'virtual-tour' })}>

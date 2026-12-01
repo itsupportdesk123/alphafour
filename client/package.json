@@ -17,7 +17,8 @@
     "format": "prettier --write \"src/**/*.{js,jsx,css}\"",
     "sitemap": "node scripts/generate-sitemap.mjs",
     "hero:video": "node scripts/build-hero-video.mjs",
-    "ring:images": "node scripts/build-ring-images.mjs"
+    "ring:images": "node scripts/build-ring-images.mjs",
+    "tour:images": "node scripts/build-panoramas.mjs"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^5.2.0",

@@ -42,7 +42,7 @@ export default function GalleryPage() {
             </span>
             <div>
               <p className="font-display text-2xl">Prefer to look around?</p>
-              <p className="text-sm text-ivory/70">Walk seven photographic rooms in our 360° virtual tour.</p>
+              <p className="text-sm text-ivory/70">Walk seven spaces in our 360° virtual tour.</p>
             </div>
           </div>
           <Button asChild>
