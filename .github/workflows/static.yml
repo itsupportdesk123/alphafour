@@ -1,0 +1,78 @@
+
+name: Deploy AlphaFour React Website
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: client/package-lock.json
+
+      - name: Install dependencies
+        working-directory: client
+        run: npm ci
+
+      - name: Build React application
+        working-directory: client
+        # GitHub Pages serves this repo from /alphafour/. With a custom domain (alpha4infra.com), remove both lines.
+        env:
+          VITE_BASE_PATH: /alphafour/
+          VITE_SITE_URL: https://itsupportdesk123.github.io/alphafour
+        run: npm run build
+
+      # GitHub Pages has no fallback to index.html: a refreshed or shared link such as /alphafour/about would be
+      # its own 404 page. Serving the app as that page lets the app open the right page.
+      - name: Add 404.html for direct links
+        run: cp client/dist/index.html client/dist/404.html
+
+      - name: Verify production build
+        run: |
+          echo "Checking AlphaFour production build..."
+          ls -la client/dist
+          test -f client/dist/index.html
+          test -f client/dist/404.html
+
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload React production build
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: client/dist
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    runs-on: ubuntu-latest
+    needs: build
+
+    steps:
+      - name: Deploy AlphaFour website
+        id: deployment
+        uses: actions/deploy-pages@v4
