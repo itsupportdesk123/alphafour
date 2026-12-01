@@ -19,7 +19,7 @@ export function IndustryInsights() {
   if (!current) return null;
 
   return (
-    <Section id="insights" tone="navy" data-nav-dark aria-labelledby="insights-title">
+    <Section id="insights" tone="navy" data-nav-dark aria-labelledby="insights-title" className="overflow-visible overflow-x-clip">
       <SectionHeading
         id="insights-title"
         eyebrow="Industry insights"
@@ -33,7 +33,8 @@ export function IndustryInsights() {
       <div className="grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
         <div className="hidden lg:block">
           <div className="sticky top-28 overflow-hidden rounded-[2rem] border border-gold/20 shadow-glass-dark">
-            <div className="relative aspect-[4/5]">
+            {/* Capped to the viewport so the whole photo stays visible while it follows the list. */}
+            <div className="relative aspect-[4/5] max-h-[calc(100svh-10rem)] w-full">
               <AnimatePresence initial={false}>
                 <motion.div
                   key={current.slug}

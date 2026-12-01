@@ -2,7 +2,6 @@ import { motion } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
 import { useLocation, useOutlet } from 'react-router-dom';
 import { Toaster } from 'sonner';
-import { CustomCursor } from '@/components/effects/CustomCursor';
 import { GrainOverlay, ScrollProgress } from '@/components/effects/ScrollProgress';
 import { LeadDialogs } from '@/components/forms/LeadDialogs';
 import { FloatingActions } from '@/components/layout/FloatingActions';
@@ -10,6 +9,7 @@ import { Footer } from '@/components/layout/Footer';
 import { Navbar } from '@/components/layout/Navbar';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { useIntroStore } from '@/features/intro/introStore';
+import { hideBootLoader } from '@/lib/bootLoader';
 import { ScrollTrigger } from '@/lib/gsap';
 import { EASE_SILK } from '@/lib/motion';
 import { scrollToTarget, SmoothScrollProvider, useLenis } from '@/providers/SmoothScrollProvider';
@@ -64,7 +64,7 @@ function AnimatedOutlet() {
   );
 }
 
-/** Navy curtain with a gold edge that sweeps over the page between routes. */
+/** Navy curtain with a gold edge and the Alphafour mark that sweeps over the page between routes. */
 function RouteCurtain() {
   const { pathname } = useLocation();
   const [sweep, setSweep] = useState(0);
@@ -89,7 +89,19 @@ function RouteCurtain() {
         clipPath: ['inset(100% 0% 0% 0%)', 'inset(0% 0% 0% 0%)', 'inset(0% 0% 0% 0%)', 'inset(0% 0% 100% 0%)'],
       }}
       transition={{ duration: 1.35, times: [0, 0.32, 0.5, 1], ease: EASE_SILK }}
-    />
+    >
+      {/* Brand mark in an ivory seal: rises in from below with the curtain, then carries on upward as it lifts. */}
+      <div className="grid size-full place-items-center">
+        <motion.span
+          className="grid size-24 place-items-center rounded-full border border-gold/40 bg-ivory/95 shadow-[0_20px_60px_-20px_rgb(0_0_0/0.6)]"
+          initial={{ opacity: 0, y: 120, scale: 0.9 }}
+          animate={{ opacity: [0, 1, 1, 0], y: [120, 0, 0, -120], scale: [0.9, 1, 1, 0.9] }}
+          transition={{ duration: 1.35, times: [0.12, 0.32, 0.55, 0.75], ease: EASE_SILK }}
+        >
+          <img src="/brand/alphafour-mark.png" width="80" height="78" alt="" className="h-12 w-auto" />
+        </motion.span>
+      </div>
+    </motion.div>
   );
 }
 
@@ -130,6 +142,8 @@ function IntroScrollLock() {
 }
 
 export function RootLayout() {
+  // The first page is on screen: lift the logo loading screen.
+  useEffect(hideBootLoader, []);
   return (
     <SmoothScrollProvider>
       <TooltipProvider>
@@ -150,7 +164,6 @@ export function RootLayout() {
         <LeadDialogs />
         <ScrollManager />
         <IntroScrollLock />
-        <CustomCursor />
         <GrainOverlay />
         <Toaster
           position="bottom-center"

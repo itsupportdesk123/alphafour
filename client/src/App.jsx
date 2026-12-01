@@ -8,7 +8,7 @@ export default function App() {
   return (
     <HelmetProvider>
       <ThemeProvider>
-        <RouterProvider router={router} future={{ v7_startTransition: true }} />
+        <RouterProvider router={router} />
         {/* Outside the router so it covers the site from the very first render (and the route loader). */}
         <IntroFilm />
       </ThemeProvider>

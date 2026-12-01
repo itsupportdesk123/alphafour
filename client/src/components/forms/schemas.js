@@ -47,7 +47,7 @@ const phone = z
   .regex(PHONE, 'Please enter a valid phone number')
   .refine((v) => digitsBetween(v, 8, 15), 'Please enter a valid phone number');
 const optionalEmail = z.union([z.literal(''), email]).optional();
-const consent = z.literal(true, { errorMap: () => ({ message: 'Please accept the privacy policy to continue' }) });
+const consent = z.literal(true, { error: 'Please accept the privacy policy to continue' });
 const honeypot = z.string().optional();
 
 export const enquirySchema = z.object({
@@ -87,7 +87,7 @@ export const callbackSchema = z.object({
 export const feedbackSchema = z.object({
   name: z.union([z.literal(''), name]).optional(),
   email: optionalEmail,
-  rating: z.number({ invalid_type_error: 'Please choose a rating' }).int().min(1, 'Please choose a rating').max(5),
+  rating: z.number({ error: 'Please choose a rating' }).int().min(1, 'Please choose a rating').max(5),
   topic: z.string().min(1),
   message: z.string().trim().min(10, 'Please write at least 10 characters').max(2000, 'Please keep it under 2,000 characters'),
   recommend: z.enum(['yes', 'no', '']).optional(),

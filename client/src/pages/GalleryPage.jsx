@@ -1,4 +1,6 @@
 import { Rotate3d } from 'lucide-react';
+import { CtaBanner } from '@/components/common/CtaBanner';
+import { CTA_IMAGES } from '@/data/about';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Section } from '@/components/common/Section';
 import { Seo } from '@/components/common/Seo';
@@ -48,6 +50,7 @@ export default function GalleryPage() {
           </Button>
         </div>
       </Section>
+      <CtaBanner id="gallery-cta-title" image={CTA_IMAGES.gallery} eyebrow="Visit us" title={<>See it all <em className="italic text-gold">in person.</em></>} description="Photographs tell part of the story. A private viewing tells the rest." to="/contact" cta="Book a site visit" />
     </>
   );
 }

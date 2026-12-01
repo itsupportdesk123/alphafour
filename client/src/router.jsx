@@ -1,5 +1,4 @@
 import { createBrowserRouter } from 'react-router-dom';
-import { PageLoader } from '@/components/common/PageLoader';
 import { RouteError } from '@/components/common/RouteError';
 import { RootLayout } from '@/components/layout/RootLayout';
 
@@ -15,7 +14,8 @@ export const router = createBrowserRouter(
       path: '/',
       element: <RootLayout />,
       errorElement: <RouteError />,
-      HydrateFallback: PageLoader,
+      // The logo loading screen in index.html covers the first load, so nothing is drawn underneath it.
+      HydrateFallback: () => null,
       children: [
         { index: true, lazy: page(() => import('@/pages/HomePage')) },
         { path: 'residences', lazy: page(() => import('@/pages/ResidencesPage')) },
@@ -33,13 +33,6 @@ export const router = createBrowserRouter(
       ],
     },
   ],
-  {
-    future: {
-      v7_relativeSplatPath: true,
-      v7_fetcherPersist: true,
-      v7_normalizeFormMethod: true,
-      v7_partialHydration: true,
-      v7_skipActionErrorRevalidation: true,
-    },
-  },
+  // The sub-folder the site is served from, e.g. /alphafour on GitHub Pages ('/' at a domain root).
+  { basename: import.meta.env.BASE_URL.replace(/\/$/, '') || '/' },
 );

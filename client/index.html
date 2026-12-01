@@ -3,30 +3,33 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Alphafour Infrastructure Pvt Ltd · Where Elevation Meets Elegance</title>
+    <title>Alphafour Infrastructure Pvt Ltd</title>
+    <meta name="application-name" content="Alphafour Infrastructure Pvt Ltd" />
     <meta
       name="description"
-      content="Ultra-luxury sea-facing residences, penthouses and villas by Alphafour Infrastructure Pvt Ltd: Italian marble, private lifts, a sky deck with an infinity pool and a 360° virtual tour."
+      content="Alphafour Infrastructure Pvt Ltd builds commercial and residential developments across Chennai, including AV Ramana Towers in T. Nagar: sustainable, future-ready spaces built to last."
     />
     <meta name="theme-color" content="#0B1630" />
     <link rel="icon" type="image/png" href="/assets/alphalogo-removebg-preview.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" as="image" href="/brand/alphafour-mark.png" />
     <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Alphafour Infrastructure Pvt Ltd" />
     <meta property="og:url" content="%VITE_SITE_URL%/" />
-    <meta property="og:title" content="Alphafour Infrastructure Pvt Ltd · Where Elevation Meets Elegance" />
+    <meta property="og:title" content="Alphafour Infrastructure Pvt Ltd" />
     <meta
       property="og:description"
-      content=" Explore the tower in 3D and book a private viewing."
+      content="Alphafour Infrastructure Pvt Ltd builds commercial and residential developments across Chennai, including AV Ramana Towers in T. Nagar: sustainable, future-ready spaces built to last."
     />
     <meta property="og:image" content="%VITE_SITE_URL%/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="The Alphafour Altitude tower on the Chennai skyline at golden hour" />
+    <meta property="og:image:alt" content="Alphafour Infrastructure Pvt Ltd, Chennai" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Alphafour Infrastructure Pvt Ltd" />
     <meta name="twitter:image" content="%VITE_SITE_URL%/og-image.jpg" />
 
     <style>
@@ -57,21 +60,46 @@
         max-width: none;
         object-fit: cover;
       }
+      /* Loading badge: the Alphafour mark, turning like a loading icon, in the same ivory seal as the page transitions. */
       .intro-spinner {
         position: absolute;
         left: 50%;
         top: 50%;
-        width: 44px;
-        height: 44px;
-        margin: -22px 0 0 -22px;
+        width: 96px;
+        height: 96px;
+        margin: -48px 0 0 -48px;
         border-radius: 50%;
-        border: 1.5px solid rgba(201, 162, 75, 0.25);
-        border-top-color: #c9a24b;
-        animation: intro-spin 0.9s linear infinite;
+        border: 1px solid rgba(201, 162, 75, 0.4);
+        background: rgba(247, 242, 232, 0.95);
+        box-shadow: 0 20px 60px -20px rgba(0, 0, 0, 0.6);
+      }
+      .intro-spinner::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: url('/brand/alphafour-mark.png') center / auto 48px no-repeat;
+        animation: intro-spin 1.4s linear infinite;
+      }
+      /* Loading screen on every page load and reload; the app fades it out once it is on screen. */
+      .boot-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 205;
+        background: radial-gradient(60% 50% at 50% 40%, rgba(22, 41, 90, 0.9), #060c1c 75%);
+        transition: opacity 0.5s ease;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .intro-spinner::before {
+          animation-duration: 4s;
+        }
+      }
+      .boot-loader.is-done {
+        opacity: 0;
+        pointer-events: none;
       }
       .intro-splash .intro-spinner {
         opacity: 0;
-        animation: intro-spin 0.9s linear infinite, intro-appear 0.4s 0.8s forwards;
+        animation: intro-appear 0.4s 0.8s forwards;
       }
       @keyframes intro-spin {
         to {
@@ -161,7 +189,7 @@
         poster.rel = 'preload';
         poster.as = 'image';
         // Same rule as MOBILE_QUERY in src/features/hero/heroConfig.js.
-        poster.href = matchMedia('(max-width: 767px), (pointer: coarse)').matches ? '/hero-frames/poster-mobile.webp' : '/hero-frames/poster.webp';
+        poster.href = matchMedia('(max-width: 767px), (pointer: coarse)').matches ? '/videos/hero-poster-mobile.webp?v=9d482f68' : '/videos/hero-poster.webp?v=9d482f68';
         poster.setAttribute('fetchpriority', intro ? 'low' : 'high');
         document.head.appendChild(poster);
       }
@@ -173,10 +201,13 @@
         Alphafour Infrastructure Pvt Ltd works best with JavaScript enabled. Call +91 94443 14567 to speak with our team.
       </p>
     </noscript>
+    <div id="boot-loader" class="boot-loader" aria-hidden="true"><span class="intro-spinner"></span></div>
     <div id="intro-splash" class="intro-splash" aria-hidden="true"><span class="intro-spinner"></span></div>
     <script>
       // Failsafe: if the app never takes over the splash (a script failed to load), uncover the page.
       setTimeout(function () {
+        var boot = document.getElementById('boot-loader');
+        if (boot) boot.remove();
         var splash = document.getElementById('intro-splash');
         if (splash) {
           splash.remove();

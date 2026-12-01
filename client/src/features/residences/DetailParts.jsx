@@ -56,7 +56,7 @@ const brochureSchema = z.object({
   name: z.string().trim().min(2, 'Please enter your full name'),
   email: z.string().trim().email('Please enter a valid email address'),
   phone: z.string().trim().regex(/^\+?[0-9\s\-().]{7,20}$/, 'Please enter a valid phone number'),
-  consent: z.literal(true, { errorMap: () => ({ message: 'Please accept the privacy policy to continue' }) }),
+  consent: z.literal(true, { error: 'Please accept the privacy policy to continue' }),
   company: z.string().optional(),
 });
 

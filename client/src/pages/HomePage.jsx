@@ -1,12 +1,12 @@
 import { Seo } from '@/components/common/Seo';
-import { HeroScroll } from '@/features/hero/HeroScroll';
+import { HeroVideo } from '@/features/hero/HeroVideo';
 import { FeaturedSection } from '@/features/home/FeaturedSection';
 import { IntroSection } from '@/features/home/IntroSection';
 import {
   AmenitiesSection,
+  BlogSection,
   EmiSection,
   FloorPlansSection,
-  GallerySection,
   GroupSection,
   LocationSection,
   SiteVisitSection,
@@ -14,8 +14,9 @@ import {
 } from '@/features/home/MoreSections';
 import { StatsSection } from '@/features/home/StatsSection';
 import { TourSection } from '@/features/home/TourSection';
+import { ProjectsRingSection } from '@/features/ring/ProjectsRingSection';
 import { FLAGSHIP } from '@/data/residences';
-import { organizationSchema } from '@/lib/seo';
+import { organizationSchema, websiteSchema } from '@/lib/seo';
 import { FEATURES, site } from '@/config/site';
 
 const flagshipSchema = {
@@ -31,15 +32,16 @@ const flagshipSchema = {
 export default function HomePage() {
   return (
     <>
-      <Seo jsonLd={[organizationSchema(), flagshipSchema]} />
-      <HeroScroll />
+      <Seo title={site.name} jsonLd={[websiteSchema(), organizationSchema(), flagshipSchema]} />
+      <HeroVideo />
       <IntroSection />
+      <ProjectsRingSection />
       <StatsSection />
       <FeaturedSection />
       <TourSection />
       <AmenitiesSection />
       {FEATURES.floorPlans && <FloorPlansSection />}
-      <GallerySection />
+      <BlogSection />
       <LocationSection />
       <TestimonialsSection />
       <EmiSection />

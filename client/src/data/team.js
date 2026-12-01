@@ -3,7 +3,7 @@ export const LEADERS = [
   {
     name: 'Mr. Parthiban A.P.',
     role: 'Managing Director',
-    photo: '/assets/parthiban.jpeg',
+    photo: '/assets/directors/parthiban-1600.webp',
     summary:
       'Distinguished professional with over 25 years of extensive experience in infrastructure and construction. Successfully overseen the development of more than 2.5 million square feet of infrastructure in Chennai. Expertise spans IoT platform integration, cross-sector innovation, and strategic business analysis across fintech, infrastructure, robotics, food processing and automation sectors globally.',
     highlights: [
@@ -31,7 +31,7 @@ export const LEADERS = [
   {
     name: 'Ms. Swarnamugi Raghupathy',
     role: 'Director & Chairman',
-    photo: '/assets/Swarnam%20mam_photo.jpg',
+    photo: '/assets/directors/director-02.webp',
     summary:
       'Seasoned business leader and visionary strategist, currently serving as the Chairman of Enexio Power Cooling Solutions India Pvt Ltd. An Engineer with a Post Graduate Diploma in embedded systems and 19 years of experience. Founder and Director of BGR NEO LTD providing robotic and automation solutions for varied MNC and FMCG sectors across India.',
     highlights: [
@@ -55,7 +55,7 @@ export const LEADERS = [
 ];
 
 /**
- * Directors page content, carried over from the original site. parthiban.jpeg is only 237 × 237,
+ * Directors page content, carried over from the original site. Parthiban's portrait is a 2:3 studio photo (parthiban-1600.webp, from Parthiban Sir.JPG),
  * so keep that portrait small on screen. Parthiban's roles follow the About page; the original file
  * repeated Swarnamugi's list for him.
  */
@@ -65,7 +65,7 @@ export const DIRECTORS = [
     slug: 'parthiban-perumal',
     name: 'Parthiban Perumal',
     position: 'Managing Director & Founder',
-    portrait: '/assets/parthiban.jpeg',
+    portrait: '/assets/directors/parthiban-1600.webp',
     bio: 'Mr. Parthiban A.P., with over 25 years in infrastructure and construction, is the Managing Director at Alphafour Infrastructure Pvt Ltd, and Director at BGR Neo and Enexio Power Cooling Solutions India Pvt Ltd. His expertise includes IoT, fintech, and strategic business analysis. He has led the development of over 2.5 million square feet of infrastructure in Chennai.',
     highlights: [
       {
@@ -98,7 +98,7 @@ export const DIRECTORS = [
     slug: 'swarnamugi-raghupathy',
     name: 'Swarnamugi Raghupathy',
     position: 'Director',
-    portrait: '/assets/Swarnam%20mam_photo.jpg',
+    portrait: '/assets/directors/director-02.webp',
     bio: 'Ms. Swarnamugi Raghupathy, Chairman of Enexio Power Cooling Solutions India Pvt Ltd and Founder/Director of BGR NEO LTD, is a seasoned engineer and strategist with 19 years of experience in power cooling, robotics, and automation solutions.',
     highlights: [
       {

@@ -46,7 +46,7 @@ const envSchema = z
     LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']).default('info'),
     TRUST_PROXY: z.coerce.number().int().min(0).default(1),
 
-    CLIENT_URL: z.string().url().default('http://localhost:5200'),
+    CLIENT_URL: z.string().url().default('http://localhost:5201'),
     CORS_ORIGINS: csvList,
 
     RATE_LIMIT_WINDOW_MIN: z.coerce.number().positive().default(15),

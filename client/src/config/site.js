@@ -10,8 +10,8 @@ export const site = {
   shortName: 'Alphafour',
   tagline: 'Where Elevation Meets Elegance',
   description:
-    'Ultra-luxury sea-facing residences, penthouses and villas: Italian marble, private lifts, a sky deck with an infinity pool and concierge living at Chennai’s most coveted addresses.',
-  url: (import.meta.env.VITE_SITE_URL || 'http://localhost:5202').replace(/\/$/, ''),
+    'Alphafour Infrastructure Pvt Ltd builds commercial and residential developments across Chennai, including AV Ramana Towers in T. Nagar: sustainable, future-ready spaces built to last.',
+  url: (import.meta.env.VITE_SITE_URL || 'https://alpha4infra.com').replace(/\/$/, ''),
   contact: {
     phone: '+91 94443 14567',
     phoneHref: 'tel:+919444314567',

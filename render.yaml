@@ -15,9 +15,9 @@ services:
       - key: NODE_VERSION
         value: '20'
       - key: CLIENT_URL
-        sync: false # e.g. https://aurelia-residences.vercel.app
+        sync: false # https://alpha4infra.com
       - key: CORS_ORIGINS
-        sync: false # e.g. https://aurelia-residences.vercel.app,https://www.yourdomain.com
+        sync: false # https://alpha4infra.com,https://www.alpha4infra.com
       - key: MAIL_PROVIDER
         value: smtp # smtp | office365
       - key: MAIL_FROM_NAME
@@ -25,7 +25,7 @@ services:
       - key: MAIL_FROM_ADDRESS
         sync: false
       - key: MAIL_TEAM_TO
-        sync: false # admin inbox: it.support.enexio@gmail.com while testing, sales@alpha4infra.com when live
+        sync: false # sales@alpha4infra.com (live inbox for every website enquiry)
       - key: MAIL_REPLY_TO
         sync: false
       - key: BRAND_EMAIL

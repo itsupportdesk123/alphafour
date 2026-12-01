@@ -56,7 +56,7 @@ export function FramedPortrait({ director, layoutId, fit = 'dissolve', settle = 
             decoding="async"
             className={cn(
               'absolute w-full origin-[50%_30%] object-cover transition-transform ease-luxe [transition-duration:1600ms] group-hover:scale-105',
-              cover ? 'inset-0 h-full' : 'inset-x-0 top-0 aspect-square [mask-image:linear-gradient(to_bottom,#000_64%,transparent_96%)]',
+              cover ? 'inset-0 h-full' : 'inset-0 h-full object-[50%_8%] [mask-image:linear-gradient(to_bottom,#000_78%,transparent_100%)]',
             )}
           />
         </motion.div>

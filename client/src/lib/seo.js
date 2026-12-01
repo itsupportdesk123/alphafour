@@ -22,3 +22,12 @@ export const organizationSchema = () => ({
   openingHours: 'Mo-Su 10:00-19:00',
   sameAs: Object.values(site.social),
 });
+
+/** Website identity used by search engines when displaying the site's name. */
+export const websiteSchema = () => ({
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: site.name,
+  alternateName: site.shortName,
+  url: site.url,
+});

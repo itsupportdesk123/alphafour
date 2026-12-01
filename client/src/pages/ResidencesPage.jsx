@@ -1,4 +1,6 @@
 import { AnimatePresence, motion } from 'framer-motion';
+import { CtaBanner } from '@/components/common/CtaBanner';
+import { CTA_IMAGES } from '@/data/about';
 import { Heart, LayoutGrid, List, Map as MapIcon, Search, SlidersHorizontal, X } from 'lucide-react';
 import { lazy, useEffect, useId, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -17,7 +19,6 @@ import { ResidenceCard } from '@/features/residences/ResidenceCard';
 import { useFavorites } from '@/hooks/useFavorites';
 import { formatPriceRange } from '@/lib/format';
 import { EASE_LUXE } from '@/lib/motion';
-import { PHOTOS } from '@/lib/media';
 import { cn } from '@/lib/utils';
 import { scrollToTarget, useLenis } from '@/providers/SmoothScrollProvider';
 
@@ -185,7 +186,7 @@ export default function ResidencesPage() {
           </>
         }
         description={`${RESIDENCES.length} addresses across Chennai, from duplex penthouses on the OMR skyline to garden mansions in Poes Garden.`}
-        photo={PHOTOS.villaInfinity}
+        image="/assets/pages/projects-hero.webp"
         breadcrumbs={[{ label: 'Projects' }]}
       />
 
@@ -324,6 +325,7 @@ export default function ResidencesPage() {
           </Button>
         </DialogContent>
       </Dialog>
+      <CtaBanner id="projects-cta-title" image={CTA_IMAGES.projects} eyebrow="Visit us" title={<>Found a home that <em className="italic text-gold">speaks to you?</em></>} description="Book a private viewing and walk the site with our team." to="/contact" cta="Book a site visit" />
     </>
   );
 }

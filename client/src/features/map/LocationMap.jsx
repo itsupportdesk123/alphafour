@@ -77,8 +77,8 @@ export default function LocationMap({ center, label = site.name, pin = true, lan
     import.meta.env.VITE_MAP_ATTRIBUTION || '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
 
   return (
-    <div className={className} role="region" aria-label={`Map of ${label} and nearby landmarks`} data-lenis-prevent>
-      <MapContainer center={center} zoom={zoom} scrollWheelZoom={false} className={`aurelia-map size-full ${theme === 'dark' ? 'is-dark' : ''}`} attributionControl>
+    <div className={className} role="region" aria-label={`Map of ${label} and nearby landmarks`} data-map-theme={theme}>
+      <MapContainer center={center} zoom={zoom} scrollWheelZoom={false} className="aurelia-map size-full" attributionControl>
         <TileLayer url={tiles} attribution={attribution} maxZoom={19} />
         {pin && <Marker position={center} icon={pinIcon(label)} zIndexOffset={1000} keyboard alt={label} />}
         {highlights.map((place) => (

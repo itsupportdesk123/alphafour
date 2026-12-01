@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Generates public/sitemap.xml and public/robots.txt before every build.
- * Site URL comes from VITE_SITE_URL (falls back to http://localhost:5200).
+ * Site URL comes from VITE_SITE_URL (falls back to https://alpha4infra.com).
  */
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -19,7 +19,7 @@ const readEnv = () => {
   }
   return undefined;
 };
-const siteUrl = (process.env.VITE_SITE_URL || readEnv() || 'http://localhost:5200').replace(/\/$/, '');
+const siteUrl = (process.env.VITE_SITE_URL || readEnv() || 'https://alpha4infra.com').replace(/\/$/, '');
 
 const data = readFileSync(path.join(root, 'src/data/residences.js'), 'utf8');
 const slugs = [...data.matchAll(/slug: '([a-z0-9-]+)'/g)].map((m) => m[1]);

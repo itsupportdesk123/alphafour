@@ -35,8 +35,8 @@ export function BlogHero({ teaser }) {
         <Parallax speed={0.1} className="absolute inset-[-10%_0]">
           <SmartImage photo={PHOTOS.glassTowersGold} alt="" className="size-full" sizes="100vw" priority />
         </Parallax>
-        <div className="absolute inset-0 bg-gradient-to-b from-navy/75 via-navy/40 to-navy" />
-        <div className="absolute inset-0 bg-gradient-to-r from-navy/85 via-navy/35 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-b from-navy/55 via-navy/15 to-navy/90" />
+        <div className="absolute inset-0 bg-gradient-to-r from-navy/70 via-navy/20 to-transparent" />
       </motion.div>
 
       <Container className="flex flex-1 flex-col justify-end pb-12 pt-32 md:pb-16 md:pt-40">

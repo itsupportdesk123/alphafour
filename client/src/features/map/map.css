@@ -2,7 +2,7 @@
 .aurelia-map .leaflet-tile-pane {
   filter: grayscale(0.85) sepia(0.35) brightness(1.04) contrast(0.92);
 }
-.aurelia-map.is-dark .leaflet-tile-pane {
+[data-map-theme='dark'] .aurelia-map .leaflet-tile-pane {
   filter: grayscale(1) invert(1) sepia(0.35) hue-rotate(185deg) brightness(0.82) contrast(0.95);
 }
 /* Own stacking context: Leaflet's panes and controls use z-index 400–1000, which would

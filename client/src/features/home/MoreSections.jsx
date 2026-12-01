@@ -8,13 +8,13 @@ import { Marquee } from '@/components/effects/Marquee';
 import { BeamLines, Spotlight } from '@/components/effects/Spotlight';
 import { SiteVisitForm } from '@/components/forms/LeadForms';
 import { Button } from '@/components/ui/button';
-import { GALLERY } from '@/data/gallery';
+import { ARTICLES } from '@/data/blogs';
 import { CHENNAI_FACTS, GROUP_COMPANIES } from '@/data/group';
 import { FLAGSHIP_LANDMARKS, LANDMARK_ICONS } from '@/data/landmarks';
 import { FLAGSHIP } from '@/data/residences';
 import { TESTIMONIALS } from '@/data/testimonials';
 import { AmenitiesBento } from '@/features/amenities/AmenitiesBento';
-import MasonryGallery from '@/features/gallery/MasonryGallery';
+import { BlogCard } from '@/features/blog/BlogCard';
 import { EmiCalculator } from '@/features/emi/EmiCalculator';
 import { FloorPlans } from '@/features/floorplans/FloorPlans';
 import { TestimonialsCarousel, TestimonialsMarquee } from '@/features/testimonials/Testimonials';
@@ -56,26 +56,34 @@ export function FloorPlansSection() {
   );
 }
 
-export function GallerySection() {
+export function BlogSection() {
   return (
-    <Section id="gallery" tone="navy">
+    <Section id="blogs" tone="navy">
       <SectionHeading
-        eyebrow="Gallery"
+        eyebrow="Alphafour journal"
         title={
           <>
-            Light, stone and <em className="italic text-gold">silence</em>
+            Ideas shaping the future of <em className="italic text-gold">construction</em>
           </>
         }
-        description="A glimpse of the residences, the amenities and the views that come with them."
+        description="Insights on real estate, architecture, infrastructure and the evolving urban landscape."
         actions={
           <Button asChild variant="outline-light">
-            <Link to="/gallery">
-              Full gallery <ArrowUpRight aria-hidden />
+            <Link to="/blogs">
+              All articles <ArrowUpRight aria-hidden />
             </Link>
           </Button>
         }
       />
-      <MasonryGallery items={GALLERY} limit={12} />
+      {ARTICLES.length > 0 && (
+        <ul className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          {ARTICLES.slice(0, 3).map((article) => (
+            <li key={article.slug}>
+              <BlogCard article={article} />
+            </li>
+          ))}
+        </ul>
+      )}
     </Section>
   );
 }

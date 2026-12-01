@@ -1,4 +1,6 @@
 import { Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { CtaBanner } from '@/components/common/CtaBanner';
+import { CTA_IMAGES } from '@/data/about';
 import { lazy, useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { LazyMount } from '@/components/common/LazyMount';
@@ -10,7 +12,6 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { site, whatsappUrl } from '@/config/site';
 import { FAQS } from '@/data/faqs';
-import { PHOTOS } from '@/lib/media';
 import { scrollToTarget, useLenis } from '@/providers/SmoothScrollProvider';
 
 const LocationMap = lazy(() => import('@/features/map/LocationMap'));
@@ -68,7 +69,7 @@ export default function ContactPage() {
           </>
         }
         description="Enquiries, private viewings, call-backs and feedback all reach a real person on our private client team."
-        photo={PHOTOS.officeLounge}
+        image="/assets/contactUs.jpg"
         breadcrumbs={[{ label: 'Contact' }]}
       />
 
@@ -179,6 +180,7 @@ export default function ContactPage() {
           ))}
         </Accordion>
       </Section>
+      <CtaBanner id="contact-cta-title" image={CTA_IMAGES.contact} eyebrow="Our projects" title={<>See what we’re <em className="italic text-gold">building next.</em></>} description="Commercial and residential developments across Chennai." to="/residences" cta="Explore our projects" />
     </>
   );
 }

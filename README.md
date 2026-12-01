@@ -22,7 +22,7 @@ npm run dev                          # API and website together
 
 | Service | URL |
 | --- | --- |
-| Website | http://localhost:5200 |
+| Website | http://localhost:5201 |
 | API | http://localhost:4083/api (the website reaches it through Vite's `/api` proxy) |
 
 The default `MAIL_PROVIDER=console` sends nothing. Each email is rendered, logged and saved as an HTML preview in `server/.mail-previews/`. See [Mail setup](#mail-setup) to send real emails.
@@ -296,7 +296,7 @@ npx shadcn@latest add "https://21st.dev/r/<author>/<component>"
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | `PORT` | `4083` | API port |
-| `CLIENT_URL` | `http://localhost:5200` | Website URL used in email links |
+| `CLIENT_URL` | `http://localhost:5201` | Website URL used in email links |
 | `CORS_ORIGINS` | `CLIENT_URL` | Comma-separated list of browser origins allowed to call the API |
 | `TRUST_PROXY` | `1` | Number of reverse proxies in front of the API (keeps rate limits per visitor) |
 | `RATE_LIMIT_WINDOW_MIN`, `RATE_LIMIT_MAX`, `FORM_RATE_LIMIT_MAX` | `15`, `200`, `10` | Rate limits |
@@ -314,7 +314,7 @@ npx shadcn@latest add "https://21st.dev/r/<author>/<component>"
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | `VITE_API_URL` | `/api` | In production, the API's public URL, for example `https://aurelia-api.onrender.com/api` |
-| `VITE_SITE_URL` | `http://localhost:5200` | Public site URL used for canonical links, Open Graph tags and the sitemap |
+| `VITE_SITE_URL` | `http://localhost:5201` | Public site URL used for canonical links, Open Graph tags and the sitemap |
 | `VITE_WHATSAPP_NUMBER` | `919800000000` | Country code and number, digits only |
 | `VITE_HERO_MODE` | `auto` | `static` forces the still hero |
 | `VITE_HERO_QUALITY` | `auto` | `low`, `medium` or `high` pins the 3D quality |
