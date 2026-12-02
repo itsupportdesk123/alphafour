@@ -3,15 +3,16 @@
  *
  * Icons (browser tab, phone home screen, installed app): the Alphafour logo centred on an ivory tile.
  * Link preview (WhatsApp, Teams, LinkedIn…): the intro film's closing frame, logo and name over the
- * skyline, as og-image.jpg (1200 × 630). Then updates the `?v=` on every reference so browsers and
- * link previews fetch the new files.
+ * skyline, as og-image.jpg (1200 × 630). Email logo: the logo in an ivory seal, embedded at the top of
+ * every email the server sends (server/src/assets/mail-logo.png). Then updates the `?v=` on every
+ * reference so browsers and link previews fetch the new files.
  *
  * The logo source is small (80 px), so the large icons are soft: for sharper ones, point SETTINGS.logo
  * at a bigger transparent PNG or an SVG of the logo and run this again.
  */
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -31,6 +32,8 @@ const SETTINGS = {
     { file: 'public/icons/icon-512-maskable.png', size: 512, logo: 0.55 },
   ],
   preview: { file: 'public/og-image.jpg', width: 1200, height: 630, quality: 84 },
+  /** Shown at 72 px in the email header; drawn at twice that for sharp phone and Retina screens. */
+  mailLogo: { file: '../server/src/assets/mail-logo.png', size: 144, logo: 0.62, ring: '#C9A24B' },
   references: ['index.html', 'public/site.webmanifest', 'src/components/common/Seo.jsx', 'src/lib/seo.js', 'src/pages/BlogArticlePage.jsx'],
 };
 
@@ -54,6 +57,18 @@ for (const icon of SETTINGS.icons) {
   );
   const png = await sharp(tile).composite([{ input: mark, gravity: 'center' }]).png({ compressionLevel: 9 }).toBuffer();
   save(icon.file, png);
+}
+
+// Email logo: the logo on a round ivory seal with a thin gold ring (corners transparent), as on the site's loading badge.
+{
+  const { size, ring } = SETTINGS.mailLogo;
+  const box = Math.round(size * SETTINGS.mailLogo.logo);
+  const mark = await sharp(logo).resize(box, box, { fit: 'inside', kernel: 'lanczos3' }).sharpen({ sigma: 0.5 }).toBuffer();
+  const seal = Buffer.from(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}"><circle cx="${size / 2}" cy="${size / 2}" r="${size / 2 - 2}" fill="${SETTINGS.tile}" stroke="${ring}" stroke-opacity="0.7" stroke-width="2"/></svg>`,
+  );
+  mkdirSync(path.dirname(at(SETTINGS.mailLogo.file)), { recursive: true });
+  save(SETTINGS.mailLogo.file, await sharp(seal).composite([{ input: mark, gravity: 'center' }]).png({ compressionLevel: 9 }).toBuffer());
 }
 
 // Link preview: the film's last frame, scaled to cover 1200 × 630.

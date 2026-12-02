@@ -652,6 +652,8 @@ describe('admin notification', () => {
 
 // ── Escaping ─────────────────────────────────────────────────────────────────────
 const HOSTILE_NAME = `Tom & "Jerry" O'Brien`;
+/** Every email carries the Alphafour logo; any other <img> would have come from user input. */
+const withoutLogo = (html) => html.replace(/<img src="cid:logo@alphafour"[^>]*>/, '');
 
 describe('user input in emails', () => {
   it('enquiry: & " \' and tag-like text are escaped in both HTML bodies and read naturally in the text and subject', async () => {
@@ -672,7 +674,7 @@ describe('user input in emails', () => {
       assert.match(mail.html, escaped('Villa "Sea & Sky"'), `${who}: residence not escaped`);
       assert.match(mail.html, escaped(`& "friends", it's 5 > 3 <3`), `${who}: message not escaped`);
       assert.match(mail.html, new RegExp(`${escaped('<3').source}\\s*<br\\s*/?>`, 'i'), `${who}: line break lost`);
-      assert.doesNotMatch(mail.html, /<script|<img|<b>/i, `${who}: raw user HTML`);
+      assert.doesNotMatch(withoutLogo(mail.html), /<script|<img|<b>/i, `${who}: raw user HTML`);
 
       assert.ok(mail.text.includes(HOSTILE_NAME), `${who}: name garbled in the plain text`);
       assert.ok(mail.text.includes(`& "friends", it's 5 > 3 <3\n`), `${who}: message garbled in the plain text`);
@@ -705,7 +707,7 @@ describe('user input in emails', () => {
         const where = `${path} → ${list(mail.to).join(', ')}`;
         assert.match(mail.html, escaped(HOSTILE_NAME), `${where}: name not escaped`);
         assert.ok(!mail.html.includes(HOSTILE_NAME), `${where}: raw name in the HTML`);
-        assert.doesNotMatch(mail.html, /<b>|<script|<img/i, `${where}: raw user HTML`);
+        assert.doesNotMatch(withoutLogo(mail.html), /<b>|<script|<img/i, `${where}: raw user HTML`);
         assert.ok(mail.text.includes(HOSTILE_NAME), `${where}: name garbled in the plain text`);
         if (body.message) {
           assert.match(mail.html, escaped('Bring "plans" &'), `${where}: notes not escaped`);

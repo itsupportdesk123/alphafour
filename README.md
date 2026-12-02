@@ -275,7 +275,7 @@ The home page opens with a pinned scroll story about seven screens long. It has 
 
 ### Content and branding
 
-- **Contact details:** brand, phone, email, addresses, offices, social links and RERA details are in `client/src/config/site.js`. Emails use the `BRAND_*` settings in `server/.env`.
+- **Contact details:** brand, phone, email, addresses, offices, social links and RERA details are in `client/src/config/site.js`. Emails use the `BRAND_*` settings in `server/.env`. The logo at the top of every email is `server/src/assets/mail-logo.png`, embedded in the message (no download prompt); `npm run brand:icons` in `client/` rebuilds it with the site icons.
 - **Content:** residences, amenities, testimonials, gallery, floor plans, virtual-tour scenes, FAQs, stats, landmarks and advisers are in `client/src/data/`.
 - **Photos:** Unsplash ids in the `PHOTOS` map in `client/src/lib/media.js`.
 - **Design tokens:** colours, fonts and the type scale are in `client/tailwind.config.js` and `client/src/styles/globals.css`.

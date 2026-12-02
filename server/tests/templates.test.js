@@ -47,6 +47,7 @@ describe('email templates', () => {
       const { html, text } = await mailService.render(template, context, { preheader: 'Preview' });
       assert.match(html, /<!doctype html>/i);
       assert.match(html, /ALPHAFOUR/);
+      assert.match(html, /<img src="cid:logo@alphafour" width="72" height="72" alt="Alphafour"/);
       assert.match(html, new RegExp(context.heading.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
       assert.ok(text.length > 40, 'text alternative should not be empty');
       assert.doesNotMatch(text, /<[a-z]/i, 'text alternative must not contain HTML');

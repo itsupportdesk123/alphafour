@@ -1,8 +1,22 @@
 import { randomUUID } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { AppError } from '../utils/AppError.js';
 import { htmlToText } from '../utils/html-to-text.js';
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/**
+ * The Alphafour logo at the top of every email (layouts/main.hbs). It travels inside the email as an
+ * inline image, so it shows without the "download pictures" prompt and doesn't depend on the website.
+ * Built by `npm run brand:icons` in client/.
+ */
+const LOGO = Object.freeze({
+  filename: 'alphafour-logo.png',
+  content: readFileSync(new URL('../assets/mail-logo.png', import.meta.url)),
+  contentType: 'image/png',
+  contentDisposition: 'inline',
+  cid: 'logo@alphafour',
+});
 
 /**
  * Mail service: renders branded templates and delivers them through the MailRepository.
@@ -44,7 +58,7 @@ export class MailService {
 
   /** Renders a body template inside the branded layout. */
   async render(template, context = {}, { preheader = '' } = {}) {
-    const shared = { brand: this.brand, year: new Date().getFullYear() };
+    const shared = { brand: this.brand, year: new Date().getFullYear(), logo: `cid:${LOGO.cid}` };
     const body = await this.templateRepository.render(template, { ...shared, ...context });
     const html = await this.templateRepository.renderLayout('main', {
       ...shared,
@@ -73,7 +87,7 @@ export class MailService {
       subject: mail.subject,
       html,
       text,
-      attachments: mail.attachments,
+      attachments: [...(mail.attachments ?? []), { ...LOGO }],
     };
     return this.#deliverWithRetry(message, mail.template);
   }

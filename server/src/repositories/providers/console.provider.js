@@ -37,7 +37,12 @@ export class ConsoleMailProvider {
       const stamp = new Date().toISOString().replace(/[:.]/g, '-');
       const base = path.join(this.previewDir, `${stamp}-${slugify(message.subject)}`);
       await mkdir(this.previewDir, { recursive: true });
-      await writeFile(`${base}.html`, message.html, 'utf8');
+      // Inline images (the logo) are saved next to the preview, so it shows them when opened in a browser.
+      const html = (message.attachments ?? []).reduce(
+        (page, a) => (a.cid ? page.replaceAll(`cid:${a.cid}`, encodeURIComponent(`${path.basename(base)}--${a.filename}`)) : page),
+        message.html,
+      );
+      await writeFile(`${base}.html`, html, 'utf8');
       await writeFile(`${base}.txt`, `To: ${to.join(', ')}\nSubject: ${message.subject}\n\n${message.text}`, 'utf8');
       for (const attachment of message.attachments ?? []) {
         await writeFile(`${base}--${attachment.filename}`, attachment.content);

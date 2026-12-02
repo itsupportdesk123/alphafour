@@ -83,6 +83,11 @@ describe('emails built by nodemailer', () => {
         assert.equal(header(raw, 'From'), 'Alphafour Infrastructure Pvt Ltd <it.support.enexio@gmail.com>');
         assert.match(raw, /Content-Type: text\/plain/);
         assert.match(raw, /Content-Type: text\/html/);
+        // The logo travels inside the email, tied to the <img src="cid:logo@alphafour"> in the header.
+        assert.match(raw, /Content-Type: multipart\/related/);
+        assert.match(raw, /Content-Type: image\/png; name=alphafour-logo\.png/);
+        assert.match(raw, /Content-ID: <logo@alphafour>/);
+        assert.match(raw, /Content-Disposition: inline/);
       }
     });
   }

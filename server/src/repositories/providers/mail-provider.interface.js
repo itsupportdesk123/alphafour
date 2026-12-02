@@ -5,6 +5,8 @@
  * @property {string} filename
  * @property {string | Buffer} content
  * @property {string} [contentType]
+ * @property {string} [cid] – an inline image, shown where the HTML has <img src="cid:…">
+ * @property {'inline' | 'attachment'} [contentDisposition]
  *
  * @typedef {Object} MailMessage
  * @property {{ name: string, address: string } | string} from
