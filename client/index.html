@@ -111,12 +111,14 @@
           opacity: 1;
         }
       }
-      /* Portrait screens: a wide centred band rather than a tight crop, so the logo and name stay whole. */
+      /* Portrait screens (phones held upright) get the portrait cut of the film (introConfig.js), which
+         fills the screen. Same query as PORTRAIT_QUERY there. */
       @media (max-aspect-ratio: 4/5) {
         html[data-intro] .intro-splash {
-          background-size: 160vw auto;
+          background-image: url('/videos/alphafour-intro-poster-portrait.webp?v=4637a921');
         }
-        .intro-media {
+        /* The landscape film, if a phone is turned upright mid-film: a wide centred band, logo and name whole. */
+        .intro-media:not([data-shape='portrait']) {
           inset: auto;
           left: 50%;
           top: 50%;
@@ -127,12 +129,18 @@
           mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
         }
       }
+      /* The portrait film, if a phone is turned on its side mid-film: whole, centred. */
+      @media (min-aspect-ratio: 4/5) {
+        .intro-media[data-shape='portrait'] {
+          object-fit: contain;
+        }
+      }
       /* Super-ultrawide screens: show the whole frame, so the name under the logo isn't cropped. */
       @media (min-aspect-ratio: 12/5) {
         html[data-intro] .intro-splash {
           background-size: auto 100%;
         }
-        .intro-media {
+        .intro-media:not([data-shape='portrait']) {
           inset: auto;
           left: 50%;
           top: 0;
@@ -177,14 +185,15 @@
         var film = document.createElement('link');
         film.rel = 'preload';
         film.as = 'image';
-        film.href = '/videos/alphafour-intro-poster.webp';
+        // Same rule as PORTRAIT_QUERY in src/features/intro/introConfig.js.
+        film.href = matchMedia('(max-aspect-ratio: 4/5)').matches ? '/videos/alphafour-intro-poster-portrait.webp?v=4637a921' : '/videos/alphafour-intro-poster.webp';
         film.setAttribute('fetchpriority', 'high');
         document.head.appendChild(film);
       }
 
       // Home page: fetch the hero poster (the LCP image) in parallel with the JavaScript. Behind the
       // intro film it is needed only once the film ends, so it doesn't compete with the film.
-      if (location.pathname === '/') {
+      if (location.pathname === '%BASE_URL%') {
         var poster = document.createElement('link');
         poster.rel = 'preload';
         poster.as = 'image';

@@ -18,7 +18,8 @@
     "sitemap": "node scripts/generate-sitemap.mjs",
     "hero:video": "node scripts/build-hero-video.mjs",
     "ring:images": "node scripts/build-ring-images.mjs",
-    "tour:images": "node scripts/build-panoramas.mjs"
+    "tour:images": "node scripts/build-panoramas.mjs",
+    "intro:portrait": "node scripts/build-intro-portrait.mjs"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^5.2.0",

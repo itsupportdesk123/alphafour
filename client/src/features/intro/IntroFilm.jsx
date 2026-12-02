@@ -33,7 +33,7 @@ function IntroOverlay() {
   const dialogRef = useRef(null);
   const videoRef = useRef(null);
   const barRef = useRef(null);
-  const [src] = useState(pickIntroSource);
+  const [film] = useState(pickIntroSource);
   const [status, setStatus] = useState('loading'); // loading | playing | blocked
 
   // While the film is up, the page underneath is inert and can't scroll. Both are released as soon
@@ -146,8 +146,9 @@ function IntroOverlay() {
       <video
         ref={videoRef}
         className="intro-media"
-        src={src}
-        poster={INTRO.poster}
+        data-shape={film.shape}
+        src={film.src}
+        poster={film.poster}
         muted
         playsInline
         preload="auto"
