@@ -2,10 +2,10 @@ import { Helmet } from 'react-helmet-async';
 import { site } from '@/config/site';
 
 /** Per-page title, description, canonical, Open Graph and JSON-LD. */
-export function Seo({ title, description = site.description, path = '/', image = '/og-image.jpg', type = 'website', jsonLd }) {
+export function Seo({ title, description = site.description, path = '/', image = '/og-image.jpg?v=2ba3ade3', type = 'website', jsonLd }) {
   const fullTitle = title ? (title === site.name ? title : `${title} · ${site.name}`) : site.name;
   const url = `${site.url}${path}`;
-  // A built image path already includes the site's sub-folder (/alphafour/og-image.jpg), so it resolves against the origin.
+  // A built image path already includes the site's sub-folder (/alphafour/…), so it resolves against the origin.
   const imageUrl = new URL(image, site.url).href;
   const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 

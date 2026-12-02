@@ -63,7 +63,7 @@ export default function BlogArticlePage() {
     inLanguage: 'en-IN',
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
     author: { '@type': 'Organization', name: site.name, url: site.url },
-    publisher: { '@type': 'Organization', name: site.name, url: site.url, logo: { '@type': 'ImageObject', url: `${site.url}/apple-touch-icon.png` } },
+    publisher: { '@type': 'Organization', name: site.name, url: site.url, logo: { '@type': 'ImageObject', url: `${site.url}/apple-touch-icon.png?v=9fc48723` } },
   };
   const breadcrumbSchema = {
     '@context': 'https://schema.org',

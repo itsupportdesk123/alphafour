@@ -14,17 +14,17 @@ describe('email templates', () => {
       eyebrow: 'Website enquiry',
       heading: 'New enquiry',
       intro: 'Test intro',
-      reference: 'AUR-TEST01',
+      reference: 'AF4-TEST01',
       details: [{ label: 'Name', value: 'Test' }],
       message: 'Line one\nLine two',
       actions: [{ label: 'Reply', href: 'mailto:test@example.com' }],
       submittedAt: 'now',
       requestId: 'req-1',
     },
-    'enquiry-confirmation': { heading: 'Thank you, Test', reference: 'AUR-TEST01', residence: 'Aurelia Sky Residences' },
+    'enquiry-confirmation': { heading: 'Thank you, Test', reference: 'AF4-TEST01', residence: 'Alphafour Sky Residences' },
     'site-visit-confirmation': {
       heading: 'See you soon, Test',
-      reference: 'AUR-TEST01',
+      reference: 'AF4-TEST01',
       dateLabel: 'Sunday, 15 November 2026',
       timeLabel: '3:00 PM',
       guests: 2,
@@ -33,7 +33,7 @@ describe('email templates', () => {
     },
     'callback-confirmation': {
       heading: 'We’ll call you shortly, Test',
-      reference: 'AUR-TEST01',
+      reference: 'AF4-TEST01',
       phone: '+919820012345',
       windowSentence: 'in the evening',
       details: [],
@@ -63,10 +63,10 @@ describe('email templates', () => {
 describe('utilities', () => {
   it('builds a valid calendar event', () => {
     const ics = buildIcsEvent({
-      uid: 'x@aurelia',
+      uid: 'x@alphafour',
       start: istToUtc('2026-11-15', '15:00'),
       summary: 'Private viewing, MRC Nagar',
-      organizer: { name: 'Aurelia', email: 'a@example.com' },
+      organizer: { name: 'Alphafour', email: 'a@example.com' },
     });
     assert.match(ics, /DTSTART:20261115T093000Z/);
     assert.match(ics, /DTEND:20261115T103000Z/);
@@ -87,8 +87,8 @@ describe('utilities', () => {
   });
 
   it('converts HTML to readable text', () => {
-    const text = htmlToText('<p>Hello <a href="https://aurelia.example">site</a></p><table><tr><td>Name</td><td>Asha</td></tr></table>');
-    assert.match(text, /Hello site \(https:\/\/aurelia\.example\)/);
+    const text = htmlToText('<p>Hello <a href="https://alphafour.example">site</a></p><table><tr><td>Name</td><td>Asha</td></tr></table>');
+    assert.match(text, /Hello site \(https:\/\/alphafour\.example\)/);
     assert.match(text, /Name: Asha/);
   });
 });

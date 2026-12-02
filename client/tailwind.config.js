@@ -1,6 +1,6 @@
 import tailwindcssAnimate from 'tailwindcss-animate';
 
-/** Aurelia design tokens: ivory & cream days, navy nights, gold accents, royal blue. */
+/** Alphafour design tokens: ivory & cream days, navy nights, gold accents, royal blue. */
 /** @type {import('tailwindcss').Config} */
 export default {
   darkMode: ['class'],

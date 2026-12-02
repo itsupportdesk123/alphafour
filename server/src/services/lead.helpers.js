@@ -18,7 +18,7 @@ export function receipt(type, reference, extra = {}) {
 
 /** A believable receipt for bots, so they learn nothing from the response. */
 export function spamReceipt(type) {
-  return receipt(type, generateReference(type === 'feedback' ? 'FDB' : 'AUR'));
+  return receipt(type, generateReference(type === 'feedback' ? 'FDB' : 'AF4'));
 }
 
 /** WhatsApp links need the full international number; numbers typed without a country code are Indian. */

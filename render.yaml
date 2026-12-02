@@ -2,7 +2,7 @@
 # Dashboard → New → Blueprint → select this repository. Secrets are entered in the dashboard.
 services:
   - type: web
-    name: aurelia-api
+    name: alphafour-api
     runtime: node
     rootDir: server
     plan: starter

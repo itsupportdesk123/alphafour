@@ -17,10 +17,10 @@ const deg = (value) => `${value}deg`;
 function linkArrow(link) {
   const target = getScene(link.nodeId);
   const element = document.createElement('div');
-  element.className = 'aurelia-link';
-  element.innerHTML = `<span class="aurelia-link__icon" aria-hidden="true">
+  element.className = 'alphafour-link';
+  element.innerHTML = `<span class="alphafour-link__icon" aria-hidden="true">
       <svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </span><span class="aurelia-link__label">${target?.name ?? 'Next room'}</span>`;
+    </span><span class="alphafour-link__label">${target?.name ?? 'Next room'}</span>`;
   return element;
 }
 
@@ -36,13 +36,13 @@ function toNodes(scenes) {
     markers: scene.hotspots.map((hotspot) => ({
       id: `${scene.id}-${hotspot.id}`,
       position: { yaw: deg(hotspot.yaw), pitch: deg(hotspot.pitch) },
-      html: '<span class="aurelia-hotspot"><span class="aurelia-hotspot__ring"></span><span class="aurelia-hotspot__dot"></span></span>',
+      html: '<span class="alphafour-hotspot"><span class="alphafour-hotspot__ring"></span><span class="alphafour-hotspot__dot"></span></span>',
       size: { width: 44, height: 44 },
       anchor: 'center center',
       tooltip: {
         content: `<strong>${hotspot.title}</strong><span>${hotspot.description}</span>`,
         position: 'top center',
-        className: 'aurelia-tooltip',
+        className: 'alphafour-tooltip',
       },
       data: { title: hotspot.title },
     })),
@@ -121,7 +121,7 @@ export default function PanoramaViewer({ scenes = TOUR_SCENES, startId = scenes[
         aria-label={`360° view: ${getScene(current)?.name ?? ''}. Drag to look around, use the arrows to move between rooms.`}
         data-cursor="Drag"
         data-lenis-prevent
-        className="aurelia-psv relative h-[62vh] min-h-[380px] w-full overflow-hidden rounded-[1.75rem] border border-gold/25 bg-navy shadow-luxe"
+        className="alphafour-psv relative h-[62vh] min-h-[380px] w-full overflow-hidden rounded-[1.75rem] border border-gold/25 bg-navy shadow-luxe"
       />
       <div className="no-scrollbar flex gap-3 overflow-x-auto pb-1" role="tablist" aria-label="Rooms">
         {scenes.map((scene) => {

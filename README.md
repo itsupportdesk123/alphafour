@@ -313,7 +313,7 @@ npx shadcn@latest add "https://21st.dev/r/<author>/<component>"
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
-| `VITE_API_URL` | `/api` | In production, the API's public URL, for example `https://aurelia-api.onrender.com/api` |
+| `VITE_API_URL` | `/api` | In production, the API's public URL, for example `https://alphafour-api.onrender.com/api` |
 | `VITE_SITE_URL` | `http://localhost:5201` | Public site URL used for canonical links, Open Graph tags and the sitemap |
 | `VITE_WHATSAPP_NUMBER` | `919444254567` | Country code and number, digits only |
 | `VITE_HERO_MODE` | `auto` | `static` forces the still hero |
@@ -331,7 +331,7 @@ The website is static and the API is a small Node service. Host them separately 
 ### API on Render (or any Node host)
 
 1. Push the repository to GitHub or GitLab.
-2. In Render, choose **New → Blueprint** and pick the repository. `render.yaml` creates the `aurelia-api` web service from `server/`, with a health check on `/api/health`.
+2. In Render, choose **New → Blueprint** and pick the repository. `render.yaml` creates the `alphafour-api` web service from `server/`, with a health check on `/api/health`.
 3. Fill in the secrets it asks for:
    - `CLIENT_URL` and `CORS_ORIGINS` (must include the website's domain);
    - sender and team addresses;
@@ -356,7 +356,7 @@ To serve both from one domain, put the built site and the API behind Nginx (or s
 
 ```nginx
 location /api/ { proxy_pass http://127.0.0.1:4083; proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for; }
-location /     { root /var/www/aurelia/client/dist; try_files $uri /index.html; }
+location /     { root /var/www/alphafour/client/dist; try_files $uri /index.html; }
 ```
 
 ## Before going live

@@ -91,7 +91,7 @@ const SAMPLES = {
       eyebrow: 'Website enquiry',
       heading: 'New enquiry',
       intro: 'Aarav Mehta would like to hear from us about Alphafour Altitude.',
-      reference: 'AUR-TEST01',
+      reference: 'AF4-TEST01',
       actions: [],
       submittedAt: '4 Nov 2026, 12:00 pm IST',
       source: 'contact/enquiry',
@@ -107,7 +107,7 @@ const SAMPLES = {
     messageCaption: 'Message',
   },
   'enquiry-confirmation': {
-    base: { heading: 'Thank you, Aarav', reference: 'AUR-TEST01', residence: 'Alphafour Altitude' },
+    base: { heading: 'Thank you, Aarav', reference: 'AF4-TEST01', residence: 'Alphafour Altitude' },
     details: [
       { label: 'Full name', value: 'Aarav Mehta' },
       { label: 'Email', value: 'aarav@example.com' },
@@ -120,7 +120,7 @@ const SAMPLES = {
   'site-visit-confirmation': {
     base: {
       heading: 'See you soon, Ishita',
-      reference: 'AUR-TEST01',
+      reference: 'AF4-TEST01',
       residence: 'Alphafour Altitude',
       dateLabel: 'Saturday, 7 November 2026',
       timeLabel: '11:00 AM',
@@ -135,7 +135,7 @@ const SAMPLES = {
         value: 'Dadha Chambers, 5th & 7th Floor, Royapettah, Chennai 600014',
         href: 'https://maps.google.com/?q=Dadha+Chambers',
       },
-      { label: 'Reference', value: 'AUR-TEST01' },
+      { label: 'Reference', value: 'AF4-TEST01' },
     ],
     detailsCaption: 'Your visit details',
     messageCaption: 'Your notes',
@@ -143,7 +143,7 @@ const SAMPLES = {
   'callback-confirmation': {
     base: {
       heading: 'We’ll call you shortly, Kabir',
-      reference: 'AUR-TEST01',
+      reference: 'AF4-TEST01',
       phone: '+919820055555',
       windowSentence: 'in the evening, between 4 and 7 pm',
     },
@@ -439,7 +439,8 @@ describe('layouts/main.hbs footer', () => {
         /\+91 94443 14567<\/a>\s*&nbsp;&middot;&nbsp;\s*<a href="mailto:concierge@test\.example"/,
         where,
       );
-      assert.ok(!html.includes('94442'), where);
+      // The second number must not show as a phone. (It is also the WhatsApp number, so wa.me links may contain its digits.)
+      assert.ok(!html.includes('tel:+919444254567') && !html.includes('94442 54567'), where);
       assertLines(footerTextOf(text), [`${PHONE} · concierge@test.example`], where);
       assert.doesNotMatch(footerTextOf(text), /·\s*·/, where);
     }

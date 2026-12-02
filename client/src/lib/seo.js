@@ -6,8 +6,8 @@ export const organizationSchema = () => ({
   '@type': 'RealEstateAgent',
   name: site.name,
   url: site.url,
-  logo: `${site.url}/favicon.svg`,
-  image: `${site.url}/og-image.jpg`,
+  logo: `${site.url}/icons/icon-512.png?v=52613469`,
+  image: `${site.url}/og-image.jpg?v=2ba3ade3`,
   telephone: site.contact.phone,
   email: site.contact.email,
   address: {

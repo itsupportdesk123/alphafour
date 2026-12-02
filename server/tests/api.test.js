@@ -10,7 +10,7 @@ const enquiry = {
   name: 'Aarav Mehta',
   email: 'Aarav.Mehta@Example.com',
   phone: '+91 98200 12345',
-  residence: 'Aurelia Sky Residences',
+  residence: 'Alphafour Sky Residences',
   message: 'We are interested in a 4 BHK with a sea view. Please share availability.',
   consent: true,
   source: 'tests/contact',
@@ -48,7 +48,7 @@ describe('POST /api/enquiries', () => {
 
   it('notifies the sales team and confirms to the visitor', async () => {
     const res = await request(app).post('/api/enquiries').send(enquiry).expect(201);
-    assert.match(res.body.data.reference, /^AUR-[A-HJ-NP-Z2-9]{6}$/);
+    assert.match(res.body.data.reference, /^AF4-[A-HJ-NP-Z2-9]{6}$/);
     await whenIdle();
 
     assert.equal(provider.sent.length, 2);
@@ -57,7 +57,7 @@ describe('POST /api/enquiries', () => {
     assert.deepEqual(team.cc, ['director@test.example']);
     assert.equal(team.replyTo, 'aarav.mehta@example.com');
     assert.match(team.subject, new RegExp(res.body.data.reference));
-    assert.match(team.html, /Aurelia Sky Residences/);
+    assert.match(team.html, /Alphafour Sky Residences/);
     assert.match(team.text, /We are interested in a 4 BHK/);
     assert.equal(team.from.address, 'concierge@test.example');
 
@@ -104,7 +104,7 @@ describe('POST /api/enquiries/site-visit', () => {
     name: 'Ishita Rao',
     email: 'ishita@example.com',
     phone: '9820012345',
-    residence: 'Aurelia Sky Residences',
+    residence: 'Alphafour Sky Residences',
     date: addDays(todayInIST(), 3),
     time: '15:00',
     guests: 3,

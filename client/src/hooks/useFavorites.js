@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 
-const KEY = 'aurelia:favourites';
-const EVENT = 'aurelia:favourites-changed';
+const KEY = 'alphafour:favourites';
+const EVENT = 'alphafour:favourites-changed';
 
 const read = () => {
   try {

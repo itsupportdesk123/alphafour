@@ -1,8 +1,8 @@
 {
-  "name": "aurelia-server",
+  "name": "alphafour-server",
   "version": "1.0.0",
   "private": true,
-  "description": "Aurelia Residences API: enquiry, feedback and newsletter mail service (Express, controller → service → repository)",
+  "description": "Alphafour API: enquiry, feedback and newsletter mail service (Express, controller → service → repository)",
   "type": "module",
   "main": "src/server.js",
   "engines": {

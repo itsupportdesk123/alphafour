@@ -124,7 +124,7 @@ async function fetchCloud() {
 }
 
 async function main() {
-  console.log('Aurelia assets: fetching CC0 media…');
+  console.log('Alphafour assets: fetching CC0 media…');
   console.log('\nPanoramas');
   for (const panorama of PANORAMAS) await fetchPanorama(panorama, 'panoramas', { width: 4096, quality: 78, thumb: true });
   console.log('\nSky domes');

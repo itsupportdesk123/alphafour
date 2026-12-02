@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 
-const STORAGE_KEY = 'aurelia:theme';
+const STORAGE_KEY = 'alphafour:theme';
 const ThemeContext = createContext({ theme: 'light', setTheme: () => {}, toggleTheme: () => {} });
 
 const readStoredTheme = () => {

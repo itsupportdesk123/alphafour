@@ -8,8 +8,8 @@ import './map.css';
 
 const pinIcon = (label) =>
   L.divIcon({
-    className: 'aurelia-pin',
-    html: `<span class="aurelia-pin__pulse"></span><span class="aurelia-pin__body"><img src="/assets/alphalogo-removebg-preview.png" alt="" width="28" height="27" style="width:28px;height:27px"></span><span class="aurelia-pin__label">${label}</span>`,
+    className: 'alphafour-pin',
+    html: `<span class="alphafour-pin__pulse"></span><span class="alphafour-pin__body"><img src="/assets/alphalogo-removebg-preview.png" alt="" width="28" height="27" style="width:28px;height:27px"></span><span class="alphafour-pin__label">${label}</span>`,
     iconSize: [44, 44],
     iconAnchor: [22, 44],
     tooltipAnchor: [0, -44],
@@ -17,8 +17,8 @@ const pinIcon = (label) =>
 
 const placeIcon = (name) =>
   L.divIcon({
-    className: 'aurelia-place',
-    html: `<span class="aurelia-place__body"><img src="/assets/alphalogo-removebg-preview.png" alt="" width="20" height="19" style="width:20px;height:19px"></span><span class="aurelia-place__label">${name}</span>`,
+    className: 'alphafour-place',
+    html: `<span class="alphafour-place__body"><img src="/assets/alphalogo-removebg-preview.png" alt="" width="20" height="19" style="width:20px;height:19px"></span><span class="alphafour-place__label">${name}</span>`,
     iconSize: [32, 32],
     iconAnchor: [16, 16],
     tooltipAnchor: [0, -16],
@@ -26,7 +26,7 @@ const placeIcon = (name) =>
 
 const dotIcon = (active) =>
   L.divIcon({
-    className: `aurelia-dot${active ? ' is-active' : ''}`,
+    className: `alphafour-dot${active ? ' is-active' : ''}`,
     html: '<span></span>',
     iconSize: [18, 18],
     iconAnchor: [9, 9],
@@ -78,12 +78,12 @@ export default function LocationMap({ center, label = site.name, pin = true, lan
 
   return (
     <div className={className} role="region" aria-label={`Map of ${label} and nearby landmarks`} data-map-theme={theme}>
-      <MapContainer center={center} zoom={zoom} scrollWheelZoom={false} className="aurelia-map size-full" attributionControl>
+      <MapContainer center={center} zoom={zoom} scrollWheelZoom={false} className="alphafour-map size-full" attributionControl>
         <TileLayer url={tiles} attribution={attribution} maxZoom={19} />
         {pin && <Marker position={center} icon={pinIcon(label)} zIndexOffset={1000} keyboard alt={label} />}
         {highlights.map((place) => (
           <Marker key={place.name} position={place.coordinates} icon={placeIcon(place.name)} zIndexOffset={900} alt={place.name}>
-            <Tooltip direction="top" offset={[0, -6]} className="aurelia-tooltip">
+            <Tooltip direction="top" offset={[0, -6]} className="alphafour-tooltip">
               <strong>{place.name}</strong>
               <span>{place.note}</span>
             </Tooltip>
@@ -102,7 +102,7 @@ export default function LocationMap({ center, label = site.name, pin = true, lan
               eventHandlers={{ click: () => onSelect?.(landmark.name) }}
               alt={landmark.name}
             >
-              <Tooltip direction="top" offset={[0, -10]} className="aurelia-tooltip">
+              <Tooltip direction="top" offset={[0, -10]} className="alphafour-tooltip">
                 <strong>{landmark.name}</strong>
                 <span>
                   {landmark.distance} · {landmark.time}

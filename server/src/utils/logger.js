@@ -8,7 +8,7 @@ export function createLogger(config) {
   const usePretty = config.env === 'development';
   return pino({
     level: config.logLevel,
-    base: { service: 'aurelia-api' },
+    base: { service: 'alphafour-api' },
     redact: {
       paths: ['req.headers.authorization', 'req.headers.cookie', '*.password', '*.pass', '*.clientSecret'],
       censor: '[redacted]',
