@@ -2,7 +2,7 @@ import { assertMailProvider } from './providers/mail-provider.interface.js';
 
 /**
  * Repository (data-access layer) for outgoing email.
- * It is the only layer that talks to the mail transport (SMTP / Office 365 / console),
+ * It is the only layer that talks to the mail transport (Microsoft Graph / console),
  * so services stay unaware of which provider is configured.
  */
 export class MailRepository {
@@ -33,7 +33,7 @@ export class MailRepository {
     const from = message.from ?? this.defaults.from;
     const payload = {
       ...message,
-      // nodemailer normalises address objects in place, and the configured sender is frozen, so it gets a copy.
+      // The configured sender is frozen, so each message gets its own copy.
       from: typeof from === 'string' ? from : { ...from },
       replyTo: message.replyTo ?? this.defaults.replyTo,
     };

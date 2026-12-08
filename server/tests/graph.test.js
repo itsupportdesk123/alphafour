@@ -15,24 +15,40 @@ import { GraphMailProvider } from '../src/repositories/providers/index.js';
 import { addDays, todayInIST } from '../src/utils/time.js';
 
 const SENDER = 'sales@alpha4infra.com';
-const FROM_NAME = 'Alphafour Infrastructure Pvt Ltd';
+const ADMIN = 'it.support.enexio@gmail.com';
+const FROM_NAME = 'Alphafour Infrastructure Pvt. Ltd.';
 const SEND_URL = 'https://graph.microsoft.com/v1.0/users/sales%40alpha4infra.com/sendMail';
 const LOGO = readFileSync(new URL('../src/assets/mail-logo.png', import.meta.url));
 
+/** sales@alpha4infra.com sends; admin notifications go to the test inbox. MAIL_FROM_NAME keeps its default. */
 const graphEnv = (overrides = {}) => ({
   NODE_ENV: 'test',
   MAIL_PROVIDER: 'graph',
-  MAIL_FROM_NAME: FROM_NAME,
-  // A realistic slip during the switch: MAIL_FROM_ADDRESS still names the Gmail test mailbox.
-  MAIL_FROM_ADDRESS: 'it.support.enexio@gmail.com',
-  MAIL_TEAM_TO: SENDER,
+  MAIL_FROM_ADDRESS: SENDER,
+  MAIL_TEAM_TO: ADMIN,
   MAIL_REPLY_TO: SENDER,
   MS365_TENANT_ID: '00000000-0000-0000-0000-000000000000',
   MS365_CLIENT_ID: '11111111-1111-1111-1111-111111111111',
   MS365_CLIENT_SECRET: 'dummy-client-secret',
-  MS365_SENDER: SENDER,
   ...overrides,
 });
+
+const visitor = { name: 'Aarav Mehta', email: 'aarav@example.com', phone: '+91 98200 12345', consent: true };
+const FORMS = [
+  [
+    'enquiry',
+    '/api/enquiries',
+    { ...visitor, residence: 'Alphafour Altitude', message: 'Please share pricing and availability.' },
+  ],
+  ['site visit', '/api/enquiries/site-visit', { ...visitor, date: addDays(todayInIST(), 3), time: '15:00', guests: 2 }],
+  ['call-back', '/api/enquiries/callback', { ...visitor, preferredTime: 'evening' }],
+  [
+    'feedback',
+    '/api/feedback',
+    { name: visitor.name, email: visitor.email, rating: 5, message: 'Wonderful visit, thank you.' },
+  ],
+  ['newsletter', '/api/newsletter/subscribe', { email: visitor.email }],
+];
 
 /** pino-compatible stand-in that records warnings. */
 function recordingLogger() {
@@ -78,41 +94,38 @@ const graphError = (status, code, message) => () =>
     headers: { 'content-type': 'application/json', 'request-id': 'req-refused' },
   });
 
-describe('loadConfig: MAIL_PROVIDER=graph', () => {
-  it('signs in with the MS365_* app values and sends as MS365_SENDER', () => {
-    const { mail } = loadConfig(graphEnv());
-    assert.equal(mail.provider, 'graph');
-    assert.deepEqual(mail.graph, {
-      tenantId: '00000000-0000-0000-0000-000000000000',
-      clientId: '11111111-1111-1111-1111-111111111111',
-      clientSecret: 'dummy-client-secret',
-      sender: SENDER,
+/** Posts one website form to an app whose emails go through `provider`. */
+async function submit(provider, path, body) {
+  const container = createContainer(loadConfig(graphEnv()), { mailProvider: provider });
+  await request(createApp(container)).post(path).send(body).expect(201);
+  await container.services.mailService.whenIdle(5_000);
+}
+
+describe('website forms through Graph', () => {
+  for (const [form, path, body] of FORMS) {
+    it(`the ${form} form: the admin and the visitor each get an email from sales@alpha4infra.com with the logo`, async () => {
+      const { provider, calls } = fakeGraph();
+      await submit(provider, path, body);
+
+      assert.equal(calls.length, 2);
+      const [admin, copy] = calls.map((call) => call.body.message);
+      assert.deepEqual(admin.toRecipients, [{ emailAddress: { address: ADMIN } }]);
+      assert.deepEqual(admin.replyTo, [{ emailAddress: { address: visitor.email } }]);
+      assert.deepEqual(copy.toRecipients, [{ emailAddress: { address: visitor.email } }]);
+      assert.deepEqual(copy.replyTo, [{ emailAddress: { address: SENDER } }]);
+      for (const message of [admin, copy]) {
+        assert.deepEqual(message.from, { emailAddress: { name: FROM_NAME, address: SENDER } });
+        assert.ok(message.attachments.some((a) => a.contentId === 'logo@alphafour' && a.isInline));
+        assert.ok(message.body.content.includes(`${FROM_NAME} &middot; All rights reserved`));
+      }
     });
-  });
-
-  it('requires MS365_TENANT_ID, MS365_CLIENT_ID, MS365_CLIENT_SECRET and MS365_SENDER', () => {
-    const keys = ['MS365_TENANT_ID', 'MS365_CLIENT_ID', 'MS365_CLIENT_SECRET', 'MS365_SENDER'];
-    for (const key of keys) {
-      assert.throws(() => loadConfig(graphEnv({ [key]: '' })), new RegExp(`${key}: .*required for Microsoft Graph`));
-    }
-    assert.throws(() => loadConfig(graphEnv({ MS365_SENDER: 'sales' })), /MS365_SENDER/);
-  });
-
-  it('is accepted in production', () => {
-    assert.equal(loadConfig(graphEnv({ NODE_ENV: 'production' })).mail.provider, 'graph');
-  });
+  }
 });
 
 describe('GraphMailProvider', () => {
   it('sends both site-visit emails From the sender mailbox, with the inline logo and the calendar invite', async () => {
     const { provider, calls, tokenRequests } = fakeGraph();
-    const container = createContainer(loadConfig(graphEnv()), { mailProvider: provider });
-    const visitor = { name: 'Aarav Mehta', email: 'aarav@example.com', phone: '+91 98200 12345', consent: true };
-    await request(createApp(container))
-      .post('/api/enquiries/site-visit')
-      .send({ ...visitor, date: addDays(todayInIST(), 3), time: '15:00', guests: 2 })
-      .expect(201);
-    await container.services.mailService.whenIdle(5_000);
+    await submit(provider, '/api/enquiries/site-visit', FORMS[1][2]);
 
     assert.equal(calls.length, 2);
     assert.deepEqual(tokenRequests[0], { scopes: ['https://graph.microsoft.com/.default'], skipCache: false });
@@ -134,19 +147,14 @@ describe('GraphMailProvider', () => {
       assert.ok(Buffer.from(logo.contentBytes, 'base64').equals(LOGO), 'the logo bytes arrive unchanged');
     }
 
-    const [admin, copy] = calls.map((call) => call.body.message);
-    assert.deepEqual(admin.toRecipients, [{ emailAddress: { address: SENDER } }]);
-    assert.deepEqual(admin.replyTo, [{ emailAddress: { address: 'aarav@example.com' } }]);
-    assert.deepEqual(copy.toRecipients, [{ emailAddress: { address: 'aarav@example.com' } }]);
-    assert.deepEqual(copy.replyTo, [{ emailAddress: { address: SENDER } }]);
-
+    const copy = calls[1].body.message;
     const invite = copy.attachments.find((a) => a.name === 'alphafour-private-viewing.ics');
     assert.match(invite.contentType, /^text\/calendar/);
     assert.equal(invite.isInline, undefined, 'the invite is a normal attachment');
     assert.match(Buffer.from(invite.contentBytes, 'base64').toString('utf8'), /BEGIN:VCALENDAR/);
   });
 
-  it('turns every address form nodemailer accepts into Graph recipients and leaves out empty lists', () => {
+  it('turns every address form the server uses into Graph recipients and leaves out empty lists', () => {
     const { provider } = fakeGraph();
     const message = provider.toGraphMessage({
       from: 'Site Desk <desk@example.com>',

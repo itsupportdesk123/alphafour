@@ -75,7 +75,7 @@ export class EnquiryService {
       template: 'enquiry-confirmation',
       to: input.email,
       subject: `Thank you for your enquiry · ${reference}`,
-      preheader: 'Your advisor from Alphafour Infrastructure Pvt Ltd will be in touch within one business day.',
+      preheader: 'Your advisor from Alphafour Infrastructure Pvt. Ltd. will be in touch within one business day.',
       context: {
         heading: `Thank you, ${firstNameOf(input.name)}`,
         reference,
@@ -96,7 +96,7 @@ export class EnquiryService {
     const timeLabel = formatTimeSlot(input.time);
     const guestsLabel = input.guests === 1 ? 'guest' : 'guests';
     const residence = chosenResidence(input.residence);
-    const place = residence ?? 'the Alphafour Infrastructure Pvt Ltd office in Royapettah, Chennai';
+    const place = residence ?? 'the Alphafour Infrastructure Pvt. Ltd. office in Royapettah, Chennai';
     // The visitor's email shows the slot in its own panel, so it is kept apart from the other fields.
     const slotFields = [
       { label: 'Preferred date', value: dateLabel },
@@ -205,7 +205,7 @@ export class EnquiryService {
         template: 'callback-confirmation',
         to: input.email,
         subject: `We’ll call you shortly · ${reference}`,
-        preheader: `An advisor from Alphafour Infrastructure Pvt Ltd will call you ${window.sentence}.`,
+        preheader: `An advisor from Alphafour Infrastructure Pvt. Ltd. will call you ${window.sentence}.`,
         context: {
           heading: `We’ll call you shortly, ${firstNameOf(input.name)}`,
           reference,

@@ -35,14 +35,14 @@ function whatsappNumber(phone) {
 export function contactActions({ name, email, phone }, reference) {
   const actions = [];
   if (email) {
-    const subject = encodeURIComponent(`Re: your Alphafour Infrastructure Pvt Ltd enquiry ${reference}`);
+    const subject = encodeURIComponent(`Re: your Alphafour Infrastructure Pvt. Ltd. enquiry ${reference}`);
     actions.push({ label: 'Reply by email', href: `mailto:${email}?subject=${subject}` });
   }
   if (phone) {
     actions.push({ label: 'Call now', href: `tel:${phone}`, secondary: true });
     const digits = phone.replace(/\D/g, '');
     if (digits.length >= 10) {
-      const text = encodeURIComponent(`Hello ${firstNameOf(name)}, this is the Alphafour Infrastructure Pvt Ltd team regarding ${reference}.`);
+      const text = encodeURIComponent(`Hello ${firstNameOf(name)}, this is the Alphafour Infrastructure Pvt. Ltd. team regarding ${reference}.`);
       actions.push({ label: 'WhatsApp', href: `https://wa.me/${whatsappNumber(phone)}?text=${text}`, secondary: true });
     }
   }

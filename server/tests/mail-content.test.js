@@ -18,7 +18,7 @@ import { MemoryMailProvider } from './helpers.js';
 
 const ADMIN = 'it.support.enexio@gmail.com'; // the testing inbox; production switches to sales@alpha4infra.com (Microsoft 365)
 const SALES = 'sales@alpha4infra.com';
-const FROM = { name: 'Alphafour Infrastructure Pvt Ltd', address: ADMIN };
+const FROM = { name: 'Alphafour Infrastructure Pvt. Ltd.', address: ADMIN };
 const NOT_PROVIDED = 'Not provided';
 
 /** Captures messages like MemoryMailProvider, but every delivery addressed to a `blocked` address bounces. */

@@ -1,5 +1,3 @@
-import addressparser from 'nodemailer/lib/addressparser';
-
 const GRAPH_SCOPE = 'https://graph.microsoft.com/.default';
 const GRAPH_API = 'https://graph.microsoft.com/v1.0';
 const REQUEST_TIMEOUT_MS = 30_000;
@@ -9,9 +7,9 @@ const HINTS = {
   ErrorAccessDenied:
     'The app may not send as {sender}. Check its Exchange role assignment ("Application Mail.Send" scoped to that mailbox); a new or changed assignment can take up to 2 hours to apply.',
   ErrorSendAsDenied: 'The app may not send as {sender}. Check its Exchange role assignment for that mailbox.',
-  ErrorInvalidUser: '{sender} is not a mailbox in this Microsoft 365 tenant. Check MS365_SENDER.',
-  MailboxNotEnabledForRESTAPI: '{sender} has no Exchange Online mailbox. Check MS365_SENDER.',
-  ResourceNotFound: '{sender} is not a mailbox in this Microsoft 365 tenant. Check MS365_SENDER.',
+  ErrorInvalidUser: '{sender} is not a mailbox in this Microsoft 365 tenant. Check MAIL_FROM_ADDRESS.',
+  MailboxNotEnabledForRESTAPI: '{sender} has no Exchange Online mailbox. Check MAIL_FROM_ADDRESS.',
+  ResourceNotFound: '{sender} is not a mailbox in this Microsoft 365 tenant. Check MAIL_FROM_ADDRESS.',
 };
 
 /**
@@ -21,8 +19,8 @@ const HINTS = {
  * "Application Mail.Send" on the sender mailbox only, so the app cannot send as anyone else.
  * MSAL caches the token and fetches a new one shortly before it expires.
  *
- * Every email goes From MS365_SENDER (Exchange only sends as the mailbox in the URL); the display name
- * from MAIL_FROM_NAME is kept. Attachments become Graph file attachments, and one with a `cid` stays
+ * Every email goes From MAIL_FROM_ADDRESS (Exchange only sends as the mailbox in the URL). The name people
+ * see is the mailbox's display name in Microsoft 365: Exchange replaces MAIL_FROM_NAME with it. Attachments become Graph file attachments, and one with a `cid` stays
  * inline, which is how the logo in the email header travels.
  *
  * @implements {import('./mail-provider.interface.js').MailProvider}
@@ -97,7 +95,7 @@ export class GraphMailProvider {
 
   async close() {}
 
-  /** Converts the nodemailer-style message the rest of the server builds into a Graph message. */
+  /** Converts the message the rest of the server builds (see mail-provider.interface.js) into a Graph message. */
   toGraphMessage(message) {
     const from = typeof message.from === 'string' ? recipients(message.from)[0]?.emailAddress : message.from;
     const fields = {
@@ -147,14 +145,21 @@ export class GraphMailProvider {
   }
 }
 
-/** Addresses as nodemailer accepts them (string, "Name <a@b>", lists, { name, address }) → Graph recipients. */
+/**
+ * Addresses → Graph recipients. Accepts "a@b.com", "Name <a@b.com>", comma-separated strings, { name, address }
+ * and arrays of these. A name that contains a comma needs the { name, address } form.
+ */
 function recipients(value) {
-  const flatten = (entries) => entries.flatMap((entry) => (entry.group ? flatten(entry.group) : [entry]));
   return [value ?? []]
     .flat(Infinity)
-    .flatMap((item) => (typeof item === 'string' ? flatten(addressparser(item)) : [item]))
+    .flatMap((item) => (typeof item === 'string' ? item.split(',').map(parseAddress) : [item]))
     .filter((entry) => entry?.address)
     .map(({ name, address }) => ({ emailAddress: name ? { name, address } : { address } }));
+}
+
+function parseAddress(text) {
+  const match = text.match(/^\s*"?([^"<]*?)"?\s*<([^<>\s]+)>\s*$/);
+  return match ? { name: match[1].trim(), address: match[2] } : { name: '', address: text.trim() };
 }
 
 /** @param {import('./mail-provider.interface.js').MailAttachment} attachment */

@@ -15,7 +15,7 @@ import { createTestApp, MemoryMailProvider } from './helpers.js';
 const { app, provider, whenIdle, container } = createTestApp();
 const { mailService } = container.services;
 
-/** Explicit offline configuration. Never process.env: server/.env selects a real SMTP account. */
+/** Explicit offline configuration. Never process.env: server/.env selects a real Microsoft 365 mailbox. */
 const TEST_ENV = Object.freeze({
   NODE_ENV: 'test',
   MAIL_PROVIDER: 'console',

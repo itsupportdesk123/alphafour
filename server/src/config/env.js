@@ -1,6 +1,6 @@
 import 'dotenv/config';
 import { z } from 'zod';
-import { buildMailConfig } from './mail.config.js';
+import { buildMailConfig, MAIL_PROVIDERS, mailProviderOf } from './mail.config.js';
 
 const booleanFlag = (fallback) =>
   z
@@ -53,8 +53,10 @@ const envSchema = z
     RATE_LIMIT_MAX: z.coerce.number().int().positive().default(200),
     FORM_RATE_LIMIT_MAX: z.coerce.number().int().positive().default(10),
 
-    MAIL_PROVIDER: z.enum(['console', 'smtp', 'office365', 'graph']).optional(),
-    MAIL_FROM_NAME: z.string().min(1).default('Alphafour Infrastructure Pvt Ltd'),
+    // Checked in superRefine, so an old value such as "smtp" gets a message that says what to use instead.
+    MAIL_PROVIDER: optionalString,
+    MAIL_FROM_NAME: z.string().min(1).default('Alphafour Infrastructure Pvt. Ltd.'),
+    // The Microsoft 365 mailbox that Graph sends as.
     MAIL_FROM_ADDRESS: z.string().email().default('sales@alpha4infra.com'),
     MAIL_TEAM_TO: emailList,
     MAIL_TEAM_CC: emailList,
@@ -62,22 +64,10 @@ const envSchema = z
     MAIL_VERIFY_ON_STARTUP: booleanFlag(true),
     MAIL_PREVIEW_DIR: z.string().default('.mail-previews'),
 
-    SMTP_HOST: optionalString,
-    SMTP_PORT: z.coerce.number().int().positive().default(587),
-    SMTP_SECURE: booleanFlag(false),
-    SMTP_USER: optionalString,
-    SMTP_PASS: optionalString,
-    SMTP_POOL: booleanFlag(true),
-
-    MS365_AUTH: z.enum(['password', 'oauth2']).default('password'),
-    MS365_HOST: z.string().default('smtp.office365.com'),
-    MS365_PORT: z.coerce.number().int().positive().default(587),
-    MS365_USER: optionalEmail,
-    MS365_PASSWORD: optionalString,
+    // The Entra app that signs in to Microsoft Graph (client credentials).
     MS365_TENANT_ID: optionalString,
     MS365_CLIENT_ID: optionalString,
     MS365_CLIENT_SECRET: optionalString,
-    MS365_SENDER: optionalEmail,
 
     BRAND_EMAIL: optionalEmail,
     BRAND_PHONE: z.string().default('+91 94443 14567'),
@@ -85,33 +75,31 @@ const envSchema = z
     BRAND_WHATSAPP: z.string().default('919444254567'),
     BRAND_ADDRESS: z
       .string()
-      .default('Dadha Chambers, 5th & 7th Floor, New No: 250, Old No: 268, V.P. Raman Road, Royapettah, Chennai 600014, Tamil Nadu'),
-    BRAND_MAPS_URL: z.string().url().default('https://maps.google.com/?q=Dadha+Chambers,+V.P.+Raman+Road,+Royapettah,+Chennai+600014'),
+      .default(
+        'Dadha Chambers, 5th & 7th Floor, New No: 250, Old No: 268, V.P. Raman Road, Royapettah, Chennai 600014, Tamil Nadu',
+      ),
+    BRAND_MAPS_URL: z
+      .string()
+      .url()
+      .default('https://maps.google.com/?q=Dadha+Chambers,+V.P.+Raman+Road,+Royapettah,+Chennai+600014'),
   })
   .superRefine((env, ctx) => {
-    const provider = env.MAIL_PROVIDER ?? (env.SMTP_HOST ? 'smtp' : 'console');
+    const provider = mailProviderOf(env);
     const issue = (path, message) => ctx.addIssue({ code: z.ZodIssueCode.custom, path: [path], message });
 
-    if (provider === 'smtp' && !env.SMTP_HOST) {
-      issue('SMTP_HOST', 'SMTP_HOST is required when MAIL_PROVIDER=smtp');
-    }
-    if (provider === 'office365') {
-      if (env.MS365_AUTH === 'password') {
-        if (!env.MS365_USER) issue('MS365_USER', 'MS365_USER is required for Office 365 password auth');
-        if (!env.MS365_PASSWORD) issue('MS365_PASSWORD', 'MS365_PASSWORD is required for Office 365 password auth');
-      } else {
-        for (const key of ['MS365_TENANT_ID', 'MS365_CLIENT_ID', 'MS365_CLIENT_SECRET', 'MS365_SENDER']) {
-          if (!env[key]) issue(key, `${key} is required for Office 365 OAuth2`);
-        }
-      }
+    if (!MAIL_PROVIDERS.includes(provider)) {
+      issue(
+        'MAIL_PROVIDER',
+        `"${provider}" is not available: use graph (Microsoft 365) or console (development, sends nothing). SMTP sending was removed.`,
+      );
     }
     if (provider === 'graph') {
-      for (const key of ['MS365_TENANT_ID', 'MS365_CLIENT_ID', 'MS365_CLIENT_SECRET', 'MS365_SENDER']) {
+      for (const key of ['MS365_TENANT_ID', 'MS365_CLIENT_ID', 'MS365_CLIENT_SECRET']) {
         if (!env[key]) issue(key, `${key} is required for Microsoft Graph (MAIL_PROVIDER=graph)`);
       }
     }
     if (env.NODE_ENV === 'production' && provider === 'console') {
-      issue('MAIL_PROVIDER', 'Configure MAIL_PROVIDER=graph, smtp or office365 in production (console only logs emails)');
+      issue('MAIL_PROVIDER', 'Configure MAIL_PROVIDER=graph in production (console only logs emails)');
     }
   });
 

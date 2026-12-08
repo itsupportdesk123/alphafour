@@ -5,7 +5,7 @@
 A luxury real-estate website with a scroll-driven 3D tower experience. It has two parts:
 
 - a **React + Vite** front end, written in plain JavaScript;
-- a small **Node.js / Express** API that sends enquiry, site-visit, call-back, feedback and newsletter emails through **SMTP** or **Microsoft 365**.
+- a small **Node.js / Express** API that sends enquiry, site-visit, call-back, feedback and newsletter emails through **Microsoft 365** (Microsoft Graph).
 
 There is no database.
 
@@ -63,7 +63,7 @@ To check a production build of the website locally, run `npm --prefix client run
 │   │   ├── routes/              URL → rate limit → validation → controller
 │   │   ├── controllers/         HTTP in and out, nothing else
 │   │   ├── services/            Business rules: what to send, to whom, references, calendar invites
-│   │   ├── repositories/        Mail transport (console | smtp | graph | office365) and email templates
+│   │   ├── repositories/        Mail transport (console | graph) and email templates
 │   │   ├── templates/           Handlebars emails (layout, partials, one file per email)
 │   │   ├── validators/          zod schemas for every form
 │   │   ├── middlewares/         Request id, validation, rate limits, 404 and error handling
@@ -81,7 +81,7 @@ The backend has three layers: controller, service and repository.
 
 ```text
 request → route (rate limit + zod validation) → controller → service → repository → provider
-                                                    │            │          ├ MailRepository → console | smtp | graph | office365
+                                                    │            │          ├ MailRepository → console | graph
                                                     │            │          └ TemplateRepository → Handlebars files
                                                     └ JSON: { success, message, data, requestId }
 ```
@@ -91,7 +91,7 @@ request → route (rate limit + zod validation) → controller → service → r
   - create a reference number (`AUR-…` for leads, `FDB-…` for feedback);
   - notify the sales team;
   - queue the visitor's confirmation, with an `.ics` calendar invite for site visits.
-- **Repositories** do the I/O. `MailRepository` delivers through the configured provider and `TemplateRepository` renders the emails. Moving from SMTP to Microsoft 365, or adding another provider later, only touches this layer.
+- **Repositories** do the I/O. `MailRepository` delivers through the configured provider and `TemplateRepository` renders the emails. Adding another provider later only touches this layer.
 - **`container.js`** wires everything together with plain dependency injection, so tests can swap in an in-memory mail provider.
 
 ### Endpoints
@@ -138,88 +138,37 @@ Every form on the website sends two emails:
 
 The call-back and feedback forms make the email optional. Without one, only the admin is notified.
 
-The admin inbox is a setting, so moving it needs no code change. Testing uses Gmail (`MAIL_TEAM_TO=it.support.enexio@gmail.com` with the `smtp` provider). To go live on Microsoft 365, follow the *Switching to Microsoft 365* checklist in `server/.env.example`. It uses the `graph` provider and sets `sales@alpha4infra.com` as sender and admin. `BRAND_EMAIL` keeps the public contact address in email footers, whichever mailbox sends.
+The admin inbox is a setting, so moving it needs no code change. While testing, `MAIL_TEAM_TO=it.support.enexio@gmail.com`. To go live, follow the *Going live* checklist in `server/.env.example`; it makes `sales@alpha4infra.com` the admin inbox as well as the sender. `BRAND_EMAIL` sets the public contact address in email footers.
 
 ### Development: `console`
 
-This is the default. Emails are rendered exactly as they would be sent, logged, and written to `server/.mail-previews/*.html`. Open these files in a browser to check the design.
+This is the default when no Entra app is configured. Emails are rendered exactly as they would be sent, logged, and written to `server/.mail-previews/*.html`. Open these files in a browser to check the design. Production refuses this provider.
 
-### Any SMTP server: `smtp`
+### Microsoft 365 through Graph: `graph`
 
-```env
-MAIL_PROVIDER=smtp
-SMTP_HOST=smtp.gmail.com
-SMTP_PORT=587
-SMTP_SECURE=false            # true for port 465
-SMTP_USER=you@gmail.com
-SMTP_PASS=your-app-password
-MAIL_FROM_ADDRESS=you@gmail.com
-MAIL_TEAM_TO=sales@yourdomain.com
-```
-
-Gmail and Google Workspace accounts need an App Password, which requires 2-Step Verification. For higher volumes, use a transactional service such as Amazon SES, Zoho ZeptoMail, Brevo or SendGrid. They all accept SMTP.
-
-### Microsoft 365 through Graph: `graph` (recommended)
-
-This provider sends each email with Microsoft Graph (`POST /users/{sender}/sendMail`) as one mailbox, using an Entra ID app and the client-credentials flow. It needs no SMTP AUTH and stores no mailbox password. Exchange lets the app send as that mailbox and no other.
+Every real email goes through Microsoft Graph (`POST /users/{sender}/sendMail`) as one Microsoft 365 mailbox, `MAIL_FROM_ADDRESS`. The API signs in as an Entra ID app with the client-credentials flow, so it uses no SMTP and stores no mailbox password. Exchange lets the app send as that mailbox and no other.
 
 1. **Admin setup.** Register a single-tenant app with no Redirect URI and create a client secret. Then, in Exchange Online PowerShell, give it the **Application Mail.Send** role scoped to the sender mailbox (Exchange RBAC for Applications). Don't add Microsoft Graph `Mail.Send` under API permissions in Entra, because that lets the app send as every mailbox. The step-by-step guide for the admin is the *Microsoft Graph email for the Alphafour website: admin setup* document.
 2. **Configure the API:**
 
    ```env
    MAIL_PROVIDER=graph
+   MAIL_FROM_NAME=Alphafour Infrastructure Pvt. Ltd.
+   MAIL_FROM_ADDRESS=sales@alpha4infra.com
    MS365_TENANT_ID=<directory-tenant-id>
    MS365_CLIENT_ID=<application-client-id>
    MS365_CLIENT_SECRET=<secret-value>
-   MS365_SENDER=sales@alpha4infra.com
    ```
 
-- **Sender:** every email goes From `MS365_SENDER`, with the display name from `MAIL_FROM_NAME`.
+- **Sender name:** Exchange replaces the name the API sends with the mailbox's display name in Microsoft 365. To show "Alphafour Infrastructure Pvt. Ltd." as the sender, an admin renames the mailbox: `Set-Mailbox -Identity sales@alpha4infra.com -DisplayName "Alphafour Infrastructure Pvt. Ltd."`. `MAIL_FROM_NAME` is the company name inside the emails.
 - **Attachments:** the logo travels as an inline attachment and the site-visit invite as a normal one.
 - **Sent Items:** emails aren't saved to the mailbox's Sent Items.
 - **Tokens:** MSAL caches the token and renews it before it expires.
 - **Health check:** `GET /api/health` shows `"verified": true` once the app signs in. Graph has no way to check the right to send without sending, so a missing Exchange role shows up on the first email: `403 ErrorAccessDenied`, logged with a hint and Graph's `requestId`. A new or changed role can take up to 2 hours to apply.
 - **Secret expiry:** the client secret expires. Renew it in Entra before that date and update `MS365_CLIENT_SECRET`.
+- **Deliverability:** publish SPF, DKIM and DMARC records for the sending domain. Otherwise confirmations can end up in spam.
 
-### Microsoft 365 over SMTP: `office365`
-
-This provider connects to `smtp.office365.com:587` with STARTTLS (TLS 1.2 or later). It has two sign-in modes.
-
-**OAuth2 (recommended).** An Entra ID app sends as a mailbox, and no user password is stored.
-
-1. In the **Entra admin center**, open **App registrations → New registration** (single tenant). Note the *Application (client) ID* and the *Directory (tenant) ID*.
-2. Go to **Certificates & secrets → New client secret** and copy the secret's *value*.
-3. Go to **API permissions → Add a permission → APIs my organization uses → Office 365 Exchange Online → Application permissions** and add **`SMTP.SendAsApp`**. Then click **Grant admin consent**.
-4. Register the app in Exchange Online and give it access to the sending mailbox. Run the following in Exchange Online PowerShell. Use the object ID shown under **Enterprise applications**, not the one under App registrations.
-
-   ```powershell
-   Connect-ExchangeOnline
-   New-ServicePrincipal -AppId <client-id> -ObjectId <enterprise-app-object-id>
-   Add-MailboxPermission -Identity concierge@yourdomain.com -User <enterprise-app-object-id> -AccessRights FullAccess
-   Set-CASMailbox -Identity concierge@yourdomain.com -SmtpClientAuthenticationDisabled $false
-   ```
-
-5. Configure the API:
-
-   ```env
-   MAIL_PROVIDER=office365
-   MS365_AUTH=oauth2
-   MS365_TENANT_ID=<tenant-id>
-   MS365_CLIENT_ID=<client-id>
-   MS365_CLIENT_SECRET=<secret-value>
-   MS365_SENDER=concierge@yourdomain.com
-   MAIL_FROM_ADDRESS=concierge@yourdomain.com
-   ```
-
-The API gets tokens with the MSAL client-credentials flow, caches them, and refreshes them five minutes before they expire. In OAuth2 mode the From address is always `MS365_SENDER`; the display name from `MAIL_FROM_NAME` is kept.
-
-**Password (SMTP AUTH with Basic authentication).** Set `MS365_AUTH=password` with `MS365_USER` and `MS365_PASSWORD`.
-
-- Authenticated SMTP must be enabled for the mailbox.
-- Accounts protected by MFA or Security Defaults can't use this mode.
-- Microsoft has announced that Basic authentication for SMTP AUTH in Exchange Online is being retired. Treat this mode as a stop-gap and move to OAuth2.
-
-**Deliverability.** With any provider, publish SPF, DKIM and DMARC records for the sending domain. Otherwise confirmations can end up in spam.
+SMTP sending (Gmail and Office 365 SMTP) was removed. `MAIL_PROVIDER=smtp` or `office365` stops the API at startup with a message to use `graph`, and leftover `SMTP_*` settings are ignored.
 
 ## The website
 
@@ -322,12 +271,13 @@ npx shadcn@latest add "https://21st.dev/r/<author>/<component>"
 | `CORS_ORIGINS` | `CLIENT_URL` | Comma-separated list of browser origins allowed to call the API |
 | `TRUST_PROXY` | `1` | Number of reverse proxies in front of the API (keeps rate limits per visitor) |
 | `RATE_LIMIT_WINDOW_MIN`, `RATE_LIMIT_MAX`, `FORM_RATE_LIMIT_MAX` | `15`, `200`, `10` | Rate limits |
-| `MAIL_PROVIDER` | `console` | `console`, `smtp`, `graph` or `office365` |
-| `MAIL_FROM_NAME`, `MAIL_FROM_ADDRESS` | | Sender |
+| `MAIL_PROVIDER` | `graph` when `MS365_CLIENT_ID` is set, otherwise `console` | `graph` (Microsoft 365) or `console` (development, sends nothing) |
+| `MAIL_FROM_NAME` | `Alphafour Infrastructure Pvt. Ltd.` | Company name inside the emails |
+| `MAIL_FROM_ADDRESS` | `sales@alpha4infra.com` | The Microsoft 365 mailbox Graph sends as |
 | `MAIL_TEAM_TO` | `MAIL_FROM_ADDRESS` | Admin inbox for every website submission (comma-separated, checked at startup) |
 | `MAIL_TEAM_CC` | | Optional copies of the admin notification (comma-separated) |
 | `MAIL_REPLY_TO` | `MAIL_FROM_ADDRESS` | Reply address on emails to visitors |
-| `SMTP_*`, `MS365_*` | | Provider settings (see [Mail setup](#mail-setup)) |
+| `MS365_TENANT_ID`, `MS365_CLIENT_ID`, `MS365_CLIENT_SECRET` | | The Entra app Graph signs in as (see [Mail setup](#mail-setup)) |
 | `BRAND_EMAIL` | `MAIL_FROM_ADDRESS` | Public contact address shown in email footers |
 | `BRAND_*` | | Phone (plus optional `BRAND_PHONE_ALT`), WhatsApp, address and map link shown in emails |
 
@@ -357,7 +307,7 @@ The website is static and the API is a small Node service. Host them separately 
 3. Fill in the secrets it asks for:
    - `CLIENT_URL` and `CORS_ORIGINS` (must include the website's domain);
    - sender and team addresses;
-   - SMTP or Microsoft 365 credentials.
+   - the Entra app values `MS365_TENANT_ID`, `MS365_CLIENT_ID` and `MS365_CLIENT_SECRET`.
 
 On other hosts (Railway, a VPS, Azure App Service), run `npm ci --omit=dev && npm start` in `server/` on Node 20 or later, with the same variables and `NODE_ENV=production`.
 

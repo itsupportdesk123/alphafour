@@ -134,7 +134,7 @@ export class MailService {
     });
   }
 
-  /** Checks the transport (SMTP handshake / credentials). Never throws. */
+  /** Checks the transport (Graph: the Microsoft sign-in). Never throws. */
   async verify() {
     try {
       await this.mailRepository.verify();

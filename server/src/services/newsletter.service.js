@@ -22,11 +22,11 @@ export class NewsletterService {
     await this.mailService.notifyTeam({
       subject: `New newsletter subscriber · ${input.email}`,
       replyTo: input.email,
-      preheader: `${input.name ?? input.email} joined the Alphafour Infrastructure Pvt Ltd private list.`,
+      preheader: `${input.name ?? input.email} joined the Alphafour Infrastructure Pvt. Ltd. private list.`,
       context: {
         eyebrow: 'Newsletter',
         heading: 'New subscriber',
-        intro: `${input.name ?? input.email} joined the Alphafour Infrastructure Pvt Ltd private list. Please add them to the mailing list.`,
+        intro: `${input.name ?? input.email} joined the Alphafour Infrastructure Pvt. Ltd. private list. Please add them to the mailing list.`,
         details: teamRows(fields),
         actions: [{ label: 'Email subscriber', href: `mailto:${input.email}` }],
         ...submissionContext(input, meta),
@@ -37,10 +37,10 @@ export class NewsletterService {
     this.mailService.enqueue({
       template: 'newsletter-welcome',
       to: input.email,
-      subject: 'Welcome to the Alphafour Infrastructure Pvt Ltd private list',
+      subject: 'Welcome to the Alphafour Infrastructure Pvt. Ltd. private list',
       preheader: 'First access to launches, private previews and market notes.',
       context: {
-        heading: firstName ? `Welcome, ${firstName}` : 'Welcome to Alphafour Infrastructure Pvt Ltd',
+        heading: firstName ? `Welcome, ${firstName}` : 'Welcome to Alphafour Infrastructure Pvt. Ltd.',
         email: input.email,
         details: visitorRows(fields),
       },

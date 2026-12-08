@@ -19,11 +19,11 @@ services:
       - key: CORS_ORIGINS
         sync: false # https://alpha4infra.com,https://www.alpha4infra.com
       - key: MAIL_PROVIDER
-        value: smtp # smtp | graph | office365 (graph uses MS365_TENANT_ID, _CLIENT_ID, _CLIENT_SECRET, _SENDER)
+        value: graph # Microsoft Graph, signed in with MS365_TENANT_ID, MS365_CLIENT_ID, MS365_CLIENT_SECRET
       - key: MAIL_FROM_NAME
-        value: Alphafour Infrastructure Pvt Ltd
+        value: Alphafour Infrastructure Pvt. Ltd.
       - key: MAIL_FROM_ADDRESS
-        sync: false
+        value: sales@alpha4infra.com # the Microsoft 365 mailbox Graph sends as
       - key: MAIL_TEAM_TO
         sync: false # sales@alpha4infra.com (live inbox for every website enquiry)
       - key: MAIL_REPLY_TO
@@ -32,23 +32,9 @@ services:
         value: sales@alpha4infra.com
       - key: BRAND_PHONE_ALT
         value: '+91 94442 54567'
-      - key: SMTP_HOST
-        sync: false
-      - key: SMTP_PORT
-        value: '587'
-      - key: SMTP_SECURE
-        value: 'false'
-      - key: SMTP_USER
-        sync: false
-      - key: SMTP_PASS
-        sync: false
-      - key: MS365_AUTH
-        value: oauth2
       - key: MS365_TENANT_ID
         sync: false
       - key: MS365_CLIENT_ID
         sync: false
       - key: MS365_CLIENT_SECRET
-        sync: false
-      - key: MS365_SENDER
         sync: false
