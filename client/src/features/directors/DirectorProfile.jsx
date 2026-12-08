@@ -1,8 +1,6 @@
 import * as DialogPrimitive from '@radix-ui/react-dialog';
-import * as TabsPrimitive from '@radix-ui/react-tabs';
 import { motion, useDragControls } from 'framer-motion';
 import { X } from 'lucide-react';
-import { useState } from 'react';
 import { Eyebrow, GoldDivider } from '@/components/common/Section';
 import { FramedPortrait } from '@/features/directors/FramedPortrait';
 import { useReducedMotion } from '@/hooks/useMediaQuery';
@@ -11,61 +9,6 @@ import { cn } from '@/lib/utils';
 
 /** Gold ink on ivory, plain gold at night (AA in both themes). */
 const INK = 'text-gold-ink dark:text-gold';
-
-const TABS = [
-  { value: 'highlights', label: 'Highlights' },
-  { value: 'experience', label: 'Experience' },
-];
-
-/**
- * On the spread both panels share one grid cell, so switching never changes its height.
- * On the sheet the inactive panel leaves the flow, so a short panel leaves no blank sheet below it.
- */
-const PANEL = cn(
-  'col-start-1 row-start-1 self-start rounded-2xl transition-[opacity,transform,visibility] duration-500 ease-luxe',
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-ink focus-visible:ring-offset-4 focus-visible:ring-offset-background dark:focus-visible:ring-gold',
-  'data-[state=inactive]:pointer-events-none data-[state=inactive]:invisible data-[state=inactive]:translate-y-2 data-[state=inactive]:opacity-0',
-  'max-lg:data-[state=inactive]:hidden max-lg:data-[state=active]:animate-in max-lg:data-[state=active]:fade-in-0 max-lg:data-[state=active]:slide-in-from-bottom-2 max-lg:data-[state=active]:duration-500',
-);
-
-/** Gold-foil segmented switcher between the two detail groups; one pill glides under the active label. */
-function ProfileTabs({ director }) {
-  const reduced = useReducedMotion();
-  const [tab, setTab] = useState('highlights');
-  return (
-    <TabsPrimitive.Root value={tab} onValueChange={setTab} className="mt-7 [@media(min-width:1024px)_and_(max-height:820px)]:mt-5">
-      <TabsPrimitive.List
-        aria-label={`${director.name}: highlights and experience`}
-        className="relative grid w-full grid-cols-2 rounded-full border border-gold/30 bg-white/60 p-1 shadow-glass dark:bg-white/[0.04] dark:shadow-glass-dark sm:inline-grid sm:w-auto"
-      >
-        <motion.span
-          aria-hidden
-          className="absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded-full bg-gold-foil shadow-gold-glow"
-          initial={false}
-          animate={{ x: tab === TABS[0].value ? '0%' : '100%' }}
-          transition={{ duration: reduced ? 0 : 0.55, ease: EASE_LUXE }}
-        />
-        {TABS.map(({ value, label }) => (
-          <TabsPrimitive.Trigger
-            key={value}
-            value={value}
-            className="relative h-11 rounded-full px-7 text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-muted-foreground transition-colors duration-500 ease-luxe hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-ink focus-visible:ring-offset-2 focus-visible:ring-offset-ivory data-[state=active]:text-navy dark:focus-visible:ring-gold dark:focus-visible:ring-offset-navy-900"
-          >
-            {label}
-          </TabsPrimitive.Trigger>
-        ))}
-      </TabsPrimitive.List>
-      <div className="mt-5 grid">
-        <TabsPrimitive.Content value="highlights" forceMount className={PANEL}>
-          <HighlightList items={director.highlights} />
-        </TabsPrimitive.Content>
-        <TabsPrimitive.Content value="experience" forceMount className={PANEL}>
-          <ExperienceList items={director.experience} />
-        </TabsPrimitive.Content>
-      </div>
-    </TabsPrimitive.Root>
-  );
-}
 
 /** Highlights as hairline-ruled entries, each marked with a gold diamond. */
 function HighlightList({ items }) {
@@ -88,33 +31,6 @@ function HighlightList({ items }) {
         </li>
       ))}
     </ul>
-  );
-}
-
-/** Experience as a ledger on a gold rail: role, organisation and period. */
-function ExperienceList({ items }) {
-  return (
-    <div className="relative">
-      <span aria-hidden className="absolute bottom-8 left-[4.5px] top-8 w-px bg-gradient-to-b from-gold/70 via-gold/35 to-gold/70" />
-      <ul>
-        {items.map((item) => (
-          <li
-            key={`${item.role}-${item.org}`}
-            className="relative flex items-center justify-between gap-5 border-gold/15 py-3 pl-8 [&:not(:last-child)]:border-b [@media(min-width:1024px)_and_(max-height:820px)]:py-2.5"
-          >
-            <span aria-hidden className="absolute left-0 top-1/2 size-2.5 -translate-y-1/2 rotate-45 border border-gold bg-ivory dark:bg-navy-900" />
-            <div className="min-w-0">
-              <p className="font-display text-[1.3rem] leading-snug [@media(min-width:1024px)_and_(max-height:820px)]:text-[1.15rem]">{item.role}</p>
-              <p className="text-sm text-muted-foreground">{item.org}</p>
-            </div>
-            <span className={cn('inline-flex shrink-0 items-center gap-2 text-[0.6rem] font-semibold uppercase tracking-[0.22em]', INK)}>
-              <span aria-hidden className="size-1.5 rounded-full bg-current dark:shadow-[0_0_8px_rgba(201,162,75,0.9)]" />
-              {item.period}
-            </span>
-          </li>
-        ))}
-      </ul>
-    </div>
   );
 }
 
@@ -248,7 +164,10 @@ export function DirectorProfile({ director, layoutId, wide, triggerRef, onClose 
                   {director.bio}
                 </p>
                 <GoldDivider className="mt-7 [@media(min-width:1024px)_and_(max-height:820px)]:mt-5" />
-                <ProfileTabs director={director} />
+                <Eyebrow className="mt-7 [@media(min-width:1024px)_and_(max-height:820px)]:mt-5">Highlights</Eyebrow>
+                <div className="mt-4">
+                  <HighlightList items={director.highlights} />
+                </div>
               </motion.div>
             </div>
           </motion.div>

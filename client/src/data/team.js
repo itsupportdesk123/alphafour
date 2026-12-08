@@ -33,9 +33,9 @@ export const LEADERS = [
     role: 'Director & Chairman',
     photo: '/assets/directors/director-02.webp',
     summary:
-      'Seasoned business leader and visionary strategist, currently serving as the Chairman of Enexio Power Cooling Solutions India Pvt Ltd. An Engineer with a Post Graduate Diploma in embedded systems and 19 years of experience. Founder and Director of BGR NEO LTD providing robotic and automation solutions for varied MNC and FMCG sectors across India.',
+      'Seasoned business leader and visionary strategist, currently serving as the Chairman of Enexio Power Cooling Solutions India Pvt Ltd. An Engineer with a Post Graduate Diploma in embedded systems and 20+ years of experience. Founder and Director of BGR NEO LTD providing robotic and automation solutions for varied MNC and FMCG sectors across India.',
     highlights: [
-      { value: '19+', label: 'Years Experience' },
+      { value: '20+', label: 'Years Experience' },
       { value: 'Engineer', label: 'Technical Background' },
       { value: 'Founder', label: 'BGR NEO LTD' },
     ],
@@ -44,7 +44,7 @@ export const LEADERS = [
     bio: [
       {
         paragraphs: [
-          'Ms. Swarnamugi Raghupathy is a highly accomplished and visionary leader in the Robotics and Automation industry. As the Founder and Director of BGR NEO Limited, she is known for her strategic focus on establishing global leadership and becoming the preferred partner in this rapidly evolving sector. With an engineering background and a Post Graduate Diploma in Embedded Systems, she has accumulated 20 years of experience, which she leverages to drive innovation and excellence in the company.',
+          'Ms. Swarnamugi Raghupathy is a highly accomplished and visionary leader in the Robotics and Automation industry. As the Founder and Director of BGR NEO Limited, she is known for her strategic focus on establishing global leadership and becoming the preferred partner in this rapidly evolving sector. With an engineering background and a Post Graduate Diploma in Embedded Systems, she has accumulated 20+ years of experience, which she leverages to drive innovation and excellence in the company.',
           'Her vision for a “NEO World of Automation” underscores her commitment to advancing technology and delivering cutting-edge solutions tailored to meet customer needs. Under her leadership, BGR NEO’s mission is to consistently deliver high-quality, innovative, and reliable automation solutions, fostering long-term relationships with clients through timely and cost-effective project delivery. She emphasizes Ownership, Excellence, and Innovation as the core values guiding the company’s operations.',
           'In addition to her role at BGR NEO, Ms. Swarnamugi serves as the Chairman and Managing Director of Enexio Power Cooling Solutions India Pvt Ltd, a company recognized for its excellence in Power Cooling Solutions. She is also the Founder and Director of Swadhika Foods LLP, where she emphasizes innovation, quality, and sustainability in food products, and the Director of Alphafour Infrastructure Pvt Ltd, focusing on large-scale infrastructure projects that enhance regional development.',
           'Ms. Swarnamugi’s leadership has been instrumental in the growth and success of these organizations, enabling them to harness extensive industry experience and deliver unparalleled solutions on a global scale. Her strategic foresight and commitment to excellence continue to position her companies as leaders in their respective fields.',
@@ -85,13 +85,6 @@ export const DIRECTORS = [
         description: 'Director and senior leadership roles driving innovation, operational excellence, and global business growth.',
       },
     ],
-    experience: [
-      { role: 'Managing Director', org: 'Alphafour Infrastructure Pvt Ltd', period: 'Present' },
-      { role: 'Director', org: 'Enexio Power Cooling Solutions India Pvt Ltd', period: 'Present' },
-      { role: 'Director', org: 'BGR NEO Limited', period: 'Present' },
-      { role: 'Director', org: 'Swadhika Foods LLP', period: 'Present' },
-      { role: 'Finance Director', org: 'Nanoax', period: 'Present' },
-    ],
   },
   {
     id: 2,
@@ -99,7 +92,7 @@ export const DIRECTORS = [
     name: 'Swarnamugi Raghupathy',
     position: 'Director',
     portrait: '/assets/directors/director-02.webp',
-    bio: 'Ms. Swarnamugi Raghupathy, Chairman of Enexio Power Cooling Solutions India Pvt Ltd and Founder/Director of BGR NEO LTD, is a seasoned engineer and strategist with 19 years of experience in power cooling, robotics, and automation solutions.',
+    bio: 'Ms. Swarnamugi Raghupathy, Chairman of Enexio Power Cooling Solutions India Pvt Ltd and Founder/Director of BGR NEO LTD, is a seasoned engineer and strategist with 20+ years of experience in power cooling, robotics, and automation solutions.',
     highlights: [
       {
         title: '20+ Years of Industry Experience',
@@ -119,12 +112,6 @@ export const DIRECTORS = [
         description:
           'Focused on delivering high-quality, reliable, and customer-centric solutions through ownership, excellence, innovation, and sustainable growth.',
       },
-    ],
-    experience: [
-      { role: 'Founder & Director', org: 'BGR NEO Limited', period: 'Present' },
-      { role: 'Chairman & Managing Director', org: 'Enexio Power Cooling Solutions India Pvt Ltd', period: 'Present' },
-      { role: 'Founder & Director', org: 'Swadhika Foods LLP', period: 'Present' },
-      { role: 'Director', org: 'Alphafour Infrastructure Pvt Ltd', period: 'Present' },
     ],
   },
 ];
