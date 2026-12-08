@@ -21,6 +21,7 @@
  *
  * @typedef {Object} MailSendResult
  * @property {string} [messageId]
+ * @property {string} [requestId] – Graph's request-id (Graph returns no Message-ID); Microsoft support asks for it
  * @property {string[]} [accepted]
  * @property {string} provider
  *

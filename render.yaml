@@ -19,7 +19,7 @@ services:
       - key: CORS_ORIGINS
         sync: false # https://alpha4infra.com,https://www.alpha4infra.com
       - key: MAIL_PROVIDER
-        value: smtp # smtp | office365
+        value: smtp # smtp | graph | office365 (graph uses MS365_TENANT_ID, _CLIENT_ID, _CLIENT_SECRET, _SENDER)
       - key: MAIL_FROM_NAME
         value: Alphafour Infrastructure Pvt Ltd
       - key: MAIL_FROM_ADDRESS

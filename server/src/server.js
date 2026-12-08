@@ -29,7 +29,7 @@ if (config.mail.verifyOnStartup) {
     } else {
       logger.warn(
         { provider: status.provider, error: status.error },
-        'Mail transport could not be verified. Emails will fail until the SMTP settings are fixed.',
+        'Mail transport could not be verified. Emails will fail until the mail settings are fixed.',
       );
     }
   });

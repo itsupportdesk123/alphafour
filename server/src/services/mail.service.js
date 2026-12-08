@@ -171,7 +171,10 @@ export class MailService {
     for (let attempt = 1; attempt <= attempts; attempt += 1) {
       try {
         const result = await this.mailRepository.deliver(message);
-        this.logger.info({ template: label, messageId: result.messageId, attempt }, 'Email sent');
+        this.logger.info(
+          { template: label, messageId: result.messageId, requestId: result.requestId, attempt },
+          'Email sent',
+        );
         return result;
       } catch (error) {
         lastError = error;

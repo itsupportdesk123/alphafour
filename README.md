@@ -63,7 +63,7 @@ To check a production build of the website locally, run `npm --prefix client run
 │   │   ├── routes/              URL → rate limit → validation → controller
 │   │   ├── controllers/         HTTP in and out, nothing else
 │   │   ├── services/            Business rules: what to send, to whom, references, calendar invites
-│   │   ├── repositories/        Mail transport (console | smtp | office365) and email templates
+│   │   ├── repositories/        Mail transport (console | smtp | graph | office365) and email templates
 │   │   ├── templates/           Handlebars emails (layout, partials, one file per email)
 │   │   ├── validators/          zod schemas for every form
 │   │   ├── middlewares/         Request id, validation, rate limits, 404 and error handling
@@ -81,7 +81,7 @@ The backend has three layers: controller, service and repository.
 
 ```text
 request → route (rate limit + zod validation) → controller → service → repository → provider
-                                                    │            │          ├ MailRepository → console | smtp | office365
+                                                    │            │          ├ MailRepository → console | smtp | graph | office365
                                                     │            │          └ TemplateRepository → Handlebars files
                                                     └ JSON: { success, message, data, requestId }
 ```
@@ -138,7 +138,7 @@ Every form on the website sends two emails:
 
 The call-back and feedback forms make the email optional. Without one, only the admin is notified.
 
-The admin inbox is a setting, so moving it needs no code change. Testing uses Gmail (`MAIL_TEAM_TO=it.support.enexio@gmail.com` with the `smtp` provider). To go live on Microsoft 365, follow the *Switching to Microsoft 365* checklist in `server/.env.example`; it sets `sales@alpha4infra.com` as sender and admin. `BRAND_EMAIL` keeps the public contact address in email footers, whichever mailbox sends.
+The admin inbox is a setting, so moving it needs no code change. Testing uses Gmail (`MAIL_TEAM_TO=it.support.enexio@gmail.com` with the `smtp` provider). To go live on Microsoft 365, follow the *Switching to Microsoft 365* checklist in `server/.env.example`. It uses the `graph` provider and sets `sales@alpha4infra.com` as sender and admin. `BRAND_EMAIL` keeps the public contact address in email footers, whichever mailbox sends.
 
 ### Development: `console`
 
@@ -159,7 +159,29 @@ MAIL_TEAM_TO=sales@yourdomain.com
 
 Gmail and Google Workspace accounts need an App Password, which requires 2-Step Verification. For higher volumes, use a transactional service such as Amazon SES, Zoho ZeptoMail, Brevo or SendGrid. They all accept SMTP.
 
-### Microsoft 365: `office365`
+### Microsoft 365 through Graph: `graph` (recommended)
+
+This provider sends each email with Microsoft Graph (`POST /users/{sender}/sendMail`) as one mailbox, using an Entra ID app and the client-credentials flow. It needs no SMTP AUTH and stores no mailbox password. Exchange lets the app send as that mailbox and no other.
+
+1. **Admin setup.** Register a single-tenant app with no Redirect URI and create a client secret. Then, in Exchange Online PowerShell, give it the **Application Mail.Send** role scoped to the sender mailbox (Exchange RBAC for Applications). Don't add Microsoft Graph `Mail.Send` under API permissions in Entra, because that lets the app send as every mailbox. The step-by-step guide for the admin is the *Microsoft Graph email for the Alphafour website: admin setup* document.
+2. **Configure the API:**
+
+   ```env
+   MAIL_PROVIDER=graph
+   MS365_TENANT_ID=<directory-tenant-id>
+   MS365_CLIENT_ID=<application-client-id>
+   MS365_CLIENT_SECRET=<secret-value>
+   MS365_SENDER=sales@alpha4infra.com
+   ```
+
+- **Sender:** every email goes From `MS365_SENDER`, with the display name from `MAIL_FROM_NAME`.
+- **Attachments:** the logo travels as an inline attachment and the site-visit invite as a normal one.
+- **Sent Items:** emails aren't saved to the mailbox's Sent Items.
+- **Tokens:** MSAL caches the token and renews it before it expires.
+- **Health check:** `GET /api/health` shows `"verified": true` once the app signs in. Graph has no way to check the right to send without sending, so a missing Exchange role shows up on the first email: `403 ErrorAccessDenied`, logged with a hint and Graph's `requestId`. A new or changed role can take up to 2 hours to apply.
+- **Secret expiry:** the client secret expires. Renew it in Entra before that date and update `MS365_CLIENT_SECRET`.
+
+### Microsoft 365 over SMTP: `office365`
 
 This provider connects to `smtp.office365.com:587` with STARTTLS (TLS 1.2 or later). It has two sign-in modes.
 
@@ -300,7 +322,7 @@ npx shadcn@latest add "https://21st.dev/r/<author>/<component>"
 | `CORS_ORIGINS` | `CLIENT_URL` | Comma-separated list of browser origins allowed to call the API |
 | `TRUST_PROXY` | `1` | Number of reverse proxies in front of the API (keeps rate limits per visitor) |
 | `RATE_LIMIT_WINDOW_MIN`, `RATE_LIMIT_MAX`, `FORM_RATE_LIMIT_MAX` | `15`, `200`, `10` | Rate limits |
-| `MAIL_PROVIDER` | `console` | `console`, `smtp` or `office365` |
+| `MAIL_PROVIDER` | `console` | `console`, `smtp`, `graph` or `office365` |
 | `MAIL_FROM_NAME`, `MAIL_FROM_ADDRESS` | | Sender |
 | `MAIL_TEAM_TO` | `MAIL_FROM_ADDRESS` | Admin inbox for every website submission (comma-separated, checked at startup) |
 | `MAIL_TEAM_CC` | | Optional copies of the admin notification (comma-separated) |

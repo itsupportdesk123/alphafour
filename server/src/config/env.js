@@ -53,7 +53,7 @@ const envSchema = z
     RATE_LIMIT_MAX: z.coerce.number().int().positive().default(200),
     FORM_RATE_LIMIT_MAX: z.coerce.number().int().positive().default(10),
 
-    MAIL_PROVIDER: z.enum(['console', 'smtp', 'office365']).optional(),
+    MAIL_PROVIDER: z.enum(['console', 'smtp', 'office365', 'graph']).optional(),
     MAIL_FROM_NAME: z.string().min(1).default('Alphafour Infrastructure Pvt Ltd'),
     MAIL_FROM_ADDRESS: z.string().email().default('sales@alpha4infra.com'),
     MAIL_TEAM_TO: emailList,
@@ -105,8 +105,13 @@ const envSchema = z
         }
       }
     }
+    if (provider === 'graph') {
+      for (const key of ['MS365_TENANT_ID', 'MS365_CLIENT_ID', 'MS365_CLIENT_SECRET', 'MS365_SENDER']) {
+        if (!env[key]) issue(key, `${key} is required for Microsoft Graph (MAIL_PROVIDER=graph)`);
+      }
+    }
     if (env.NODE_ENV === 'production' && provider === 'console') {
-      issue('MAIL_PROVIDER', 'Configure MAIL_PROVIDER=smtp or office365 in production (console only logs emails)');
+      issue('MAIL_PROVIDER', 'Configure MAIL_PROVIDER=graph, smtp or office365 in production (console only logs emails)');
     }
   });
 

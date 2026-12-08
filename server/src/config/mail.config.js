@@ -6,6 +6,8 @@
  *   smtp      – any SMTP server (Gmail, Zoho, Hostinger, Amazon SES SMTP, …)
  *   office365 – Microsoft 365 SMTP (smtp.office365.com:587, STARTTLS, TLS 1.2+)
  *               with password auth today and OAuth2 (client credentials) for the future
+ *   graph     – Microsoft Graph sendMail as MS365_SENDER, signed in with the same Entra app
+ *               values (MS365_TENANT_ID / MS365_CLIENT_ID / MS365_CLIENT_SECRET)
  */
 export function buildMailConfig(env) {
   const provider = env.MAIL_PROVIDER ?? (env.SMTP_HOST ? 'smtp' : 'console');
@@ -38,6 +40,12 @@ export function buildMailConfig(env) {
       clientId: env.MS365_CLIENT_ID,
       clientSecret: env.MS365_CLIENT_SECRET,
       sender: env.MS365_SENDER ?? env.MS365_USER,
+    }),
+    graph: Object.freeze({
+      tenantId: env.MS365_TENANT_ID,
+      clientId: env.MS365_CLIENT_ID,
+      clientSecret: env.MS365_CLIENT_SECRET,
+      sender: env.MS365_SENDER,
     }),
   });
 }

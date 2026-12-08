@@ -19,6 +19,7 @@ import { createContainer } from '../src/container.js';
 import {
   ConsoleMailProvider,
   createMailProvider,
+  GraphMailProvider,
   Office365MailProvider,
   SmtpMailProvider,
 } from '../src/repositories/providers/index.js';
@@ -377,6 +378,7 @@ describe('createMailProvider', () => {
       [gmailEnv(), SmtpMailProvider, 'smtp'],
       [m365PasswordEnv(), Office365MailProvider, 'office365'],
       [m365OAuthEnv(), Office365MailProvider, 'office365'],
+      [m365OAuthEnv({ MAIL_PROVIDER: 'graph' }), GraphMailProvider, 'graph'],
     ];
     for (const [env, Provider, name] of cases) {
       await withProvider(loadConfig(env).mail, async (provider) => {
@@ -530,31 +532,37 @@ describe('configuration files', () => {
     assert.deepEqual(leaks, [], 'line numbers that assign a value to a secret (values <redacted>)');
   });
 
-  it('the Microsoft 365 switch described in .env.example validates for production', () => {
+  it('the Microsoft 365 switch described in .env.example validates for production (Graph or SMTP)', () => {
     const text = readFileSync(EXAMPLE, 'utf8');
-    assert.match(text, /MAIL_PROVIDER=office365/, 'documents the Microsoft 365 switch');
+    for (const provider of ['graph', 'office365']) {
+      assert.match(
+        text,
+        new RegExp(`MAIL_PROVIDER=${provider}`),
+        `documents the Microsoft 365 switch with ${provider}`,
+      );
 
-    const config = loadConfig({
-      ...dotenv.parse(text),
-      NODE_ENV: 'production',
-      CLIENT_URL: 'https://alpha4infra.com',
-      CORS_ORIGINS: 'https://alpha4infra.com,https://www.alpha4infra.com',
-      MAIL_PROVIDER: 'office365',
-      MAIL_FROM_ADDRESS: LIVE_ADMIN,
-      MAIL_TEAM_TO: LIVE_ADMIN,
-      MAIL_REPLY_TO: LIVE_ADMIN,
-      MS365_AUTH: 'oauth2',
-      MS365_TENANT_ID: '00000000-0000-0000-0000-000000000000',
-      MS365_CLIENT_ID: '11111111-1111-1111-1111-111111111111',
-      MS365_CLIENT_SECRET: 'dummy-client-secret',
-      MS365_SENDER: LIVE_ADMIN,
-    });
-    assert.equal(config.mail.provider, 'office365');
-    assert.deepEqual(config.mail.teamTo, [LIVE_ADMIN]);
-    assert.deepEqual(config.mail.from, { name: FROM_NAME, address: LIVE_ADMIN });
-    assert.equal(config.mail.replyTo, LIVE_ADMIN);
-    assert.equal(config.mail.office365.sender, LIVE_ADMIN);
-    assert.equal(config.brand.email, LIVE_ADMIN);
+      const config = loadConfig({
+        ...dotenv.parse(text),
+        NODE_ENV: 'production',
+        CLIENT_URL: 'https://alpha4infra.com',
+        CORS_ORIGINS: 'https://alpha4infra.com,https://www.alpha4infra.com',
+        MAIL_PROVIDER: provider,
+        MAIL_FROM_ADDRESS: LIVE_ADMIN,
+        MAIL_TEAM_TO: LIVE_ADMIN,
+        MAIL_REPLY_TO: LIVE_ADMIN,
+        MS365_AUTH: 'oauth2',
+        MS365_TENANT_ID: '00000000-0000-0000-0000-000000000000',
+        MS365_CLIENT_ID: '11111111-1111-1111-1111-111111111111',
+        MS365_CLIENT_SECRET: 'dummy-client-secret',
+        MS365_SENDER: LIVE_ADMIN,
+      });
+      assert.equal(config.mail.provider, provider);
+      assert.deepEqual(config.mail.teamTo, [LIVE_ADMIN]);
+      assert.deepEqual(config.mail.from, { name: FROM_NAME, address: LIVE_ADMIN });
+      assert.equal(config.mail.replyTo, LIVE_ADMIN);
+      assert.equal(config.mail[provider].sender, LIVE_ADMIN);
+      assert.equal(config.brand.email, LIVE_ADMIN);
+    }
   });
 
   it(
