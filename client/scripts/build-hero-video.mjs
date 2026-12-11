@@ -29,12 +29,12 @@ const CONFIG = path.join(ROOT, 'src', 'features', 'hero', 'heroConfig.js');
 const INDEX_HTML = path.join(ROOT, 'index.html');
 
 const SETTINGS = {
-  video: /^alphavideointro\.\w+$/i,
+  video: /^FinalHeroAlpha\.\w+$/i,
   /**
    * Where the headlines hand over (seconds into the film): the cut from the finished facade at dusk
-   * to the entrance doors, the cut into the display hall, the black dip before the rooftop.
+   * into the Alphafour lobby, the whip into the model gallery, the black dip before the rooftop.
    */
-  cutTimes: [13.12, 24.52, 34.45],
+  cutTimes: [13.12, 23.65, 33.58],
   /**
    * The film is soft (motion blur, depth of field), so CRF 27 looks the same as the 10 Mbit/s source.
    * maxrate caps the busy aerial shots so they don't stall on an average connection.

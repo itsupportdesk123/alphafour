@@ -33,5 +33,6 @@ Thumbs.db
 .backup/
 # raw source media for the build scripts (npm run hero:video, ring:images): too large for git
 client/source-media/
-# duplicate of source-media/videos/alphavideointro.mp4, not used by the site
+# raw films duplicated in source-media/videos, not used by the site
 client/public/videos/alphavideointro.mp4
+client/public/videos/FinalHeroAlpha.mp4
